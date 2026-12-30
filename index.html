@@ -1,0 +1,304 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="查询 LibTV 视频、图片和音频生成成本，估算 AI 短片预算，比较充值方案。非官方估算工具。"><title>LibTV 成本计算器</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f8f8f5;--fg:#191a19;--sub:#646663;--line:#d6d7d2;--panel:#fff;--on:#fff1e9;--accent:#ee510f;margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Helvetica Neue","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}body.dark{color-scheme:dark;--bg:#131415;--fg:#faf9f5;--sub:#b0b1b2;--line:#393b3d;--panel:#1d1e20;--on:#37241c;--accent:#ff732f}
+button,input,select{font:inherit;color:inherit;background:none;border:none;padding:0}button,summary,select{cursor:pointer}button:hover,summary:hover{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}header{border-bottom:1px solid var(--line)}.bar,main,footer{width:min(88%,1160px);margin:auto}.bar,nav,.row,.tabs,.steps,.opts,.brand,.flex,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}.bar{height:76px;width:min(92%,1320px)}.brand{font-weight:750;font-size:23px;letter-spacing:-.7px}.brand svg{width:35px;color:var(--accent)}svg{width:21px;vertical-align:middle}nav,.tabs{justify-content:start;gap:36px}nav{position:absolute;left:50%;transform:translateX(-50%)}nav button,.tabs button{font-weight:550;padding:13px 5px;border-bottom:2px solid transparent;white-space:nowrap}button.active{border-color:var(--accent)}.active svg{color:var(--accent)}.tabs svg{margin-right:9px}#theme{padding:10px}#theme svg{width:25px}
+main{padding-top:clamp(32px,6.8vh,84px)}.grid{display:grid;grid-template-columns:1.26fr 1fr;gap:clamp(44px,6vw,92px);align-items:start;margin-bottom:54px}.grid>*{min-width:0}.field{margin-top:30px}.label,h3{font-weight:600;margin:0 0 12px}.box,select,.steps,.opt,input:not([type=range]){border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:13px 17px}.box,select{width:100%;text-align:left}.model{justify-content:start;font-size:18px;font-weight:500}.model svg{width:28px}.model i{margin-left:auto;font-style:normal}.opt{flex:1;text-align:center;min-width:0;padding:13px 4px;font-weight:600}.opt small{display:block;font-weight:400;font-size:15px}.opt.sel{background:var(--on);border-color:var(--accent);box-shadow:inset 0 0 0 .4px var(--accent)}.steps{padding:0;gap:0}.steps button{width:44px;font-size:22px}.steps input[type=number]{padding:8px 0;border:none;width:65px;background:none;text-align:center}input::-webkit-inner-spin-button{appearance:none}input[type=number]{width:120px;text-align:right}input{accent-color:var(--accent)}.scale{margin-top:24px;position:relative}.scale input{width:100%;margin:0;height:24px;appearance:none;cursor:pointer;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat;position:relative;z-index:1}.scale input::-webkit-slider-thumb{appearance:none;width:14px;height:26px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 33%,62% 50%,62% 100%,38% 100%,38% 50%,0 33%)}.ticks{position:absolute;inset:3px 6px auto;display:flex;justify-content:space-between}.ticks span{width:1px;background:var(--line);height:17px;position:relative}.ticks em{position:absolute;top:22px;transform:translateX(-50%);font:13px system-ui;color:var(--sub)}.scale{padding-bottom:23px}.package{width:100%;height:52px;text-align:right}.package b{white-space:nowrap}.panel{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:clamp(22px,2.6vw,38px)}.sum{font-size:clamp(48px,5.3vw,76px);font-weight:650;letter-spacing:-.045em;line-height:1.25;margin:14px 0 4px;overflow-wrap:anywhere}.sum small{font-size:.58em;margin-right:6px}p,small,.sub,footer{color:var(--sub)}p{font-size:14px;line-height:1.75;margin:10px 0}.cut,details{border-top:1px solid var(--line);margin-top:23px;padding-top:14px}.item{padding:8px 0}.item span:first-child{color:var(--sub)}.item span:last-child{text-align:right}.link{margin-top:23px;text-decoration:underline;text-underline-offset:6px}summary{list-style:none;font-weight:500}summary::-webkit-details-marker{display:none}summary:after{content:'＋'}details[open]>summary:after{content:'−'}.wide{padding:21px 0;border-bottom:1px solid var(--line)}.wide summary{font-size:18px;font-weight:600}.hero{text-align:center;padding:0 0 36px;margin-bottom:33px;border-bottom:1px solid var(--line)}h1{font-size:27px;letter-spacing:-.6px;margin:0 0 19px}.hero .opts{max-width:500px;margin:auto}.hero input[type=number]{font-size:32px;width:162px;background:none;border:none;border-radius:0;padding:0 6px;text-align:center;font-weight:600;border-bottom:1px solid var(--line)}.primary{background:var(--fg);color:var(--bg);padding:14px;border-radius:8px;width:100%;margin-top:18px}.primary:hover{background:var(--accent);color:white}
+footer{font-size:13px;padding:25px 0 40px}dialog{background:var(--bg);color:var(--fg);border:0;border-radius:16px;padding:26px;width:min(510px,96vw);max-height:86vh}dialog::backdrop{background:#1117}dialog.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:0}dialog h3{margin:0}dialog .box,dialog select,#list{margin-top:18px}.choice{width:100%;padding:16px 3px;text-align:left;border-bottom:1px solid var(--line)}.choice small{display:block}.choice strong{white-space:nowrap}.result{border-top:1px solid var(--line);padding:22px 0}.result:first-child{border-top:none}.result strong{font-size:22px;white-space:nowrap}.result:first-child strong{font-size:34px}.result h3{margin:0}.notice{font-size:14px;padding:12px;background:var(--on);border-radius:7px}.aux{max-width:930px;margin:auto}.aux .grid{gap:50px;grid-template-columns:1fr 1.2fr}.aux select{margin:12px 0}.aux .field:first-child{margin-top:0}.wrap{flex-wrap:wrap}.wrap button{flex:auto}.formline{margin-top:18px}label{cursor:pointer}input[type=checkbox]{width:17px;height:17px;vertical-align:middle}#compare .item{border-bottom:1px solid var(--line)}.mini{display:none}
+@media(max-width:900px){nav{position:static;transform:none;gap:15px}.grid,.aux .grid{gap:28px}.tabs{gap:14px}.brand{font-size:19px}.bar{width:92%}.bar,main,footer{width:92%}}
+@media(max-width:740px){.bar{flex-wrap:wrap;height:auto;padding-top:6px;gap:0}nav{order:3;width:100%;justify-content:space-between}main{padding-top:20px}.grid,.aux .grid{grid-template-columns:100%;margin-bottom:24px}.tabs{justify-content:space-between}.grid.single aside{grid-row:1}.single .panel{margin-top:3px;padding:17px 20px}.single .sum{font-size:43px;margin:3px 0}.single .cut,.single aside .link{display:none}.single details{margin-top:10px;padding-top:9px}.field{margin-top:21px}.opts{gap:7px}.opt{font-size:15px}.opt small{font-size:13px}.hero{padding-bottom:22px;margin-bottom:23px}.package{height:auto;padding:10px 0;font-size:14px}.result:first-child strong{font-size:24px}.result h3{font-size:16px}.mini{display:block}dialog{padding:19px}.panel{margin-top:6px}.label{margin-bottom:9px}h1{font-size:22px}.row{gap:8px}.model{font-size:16px}.steps input[type=number]{width:50px}}
+#float{display:none}.sum small{color:inherit}.model{overflow-wrap:anywhere}.choice span,.result b{min-width:0;overflow-wrap:anywhere}select{max-width:100%}
+@media(max-width:740px){#float.show{display:block;position:fixed;top:0;left:0;right:0;padding:12px;text-align:center;background:var(--panel);border-bottom:1px solid var(--line);z-index:4;font-weight:600}.package{flex-wrap:wrap}.ticks em{font-size:11px}.result .row{flex-wrap:wrap}.hero input[type=number]{width:190px}}
+ .tools{display:flex;align-items:center;gap:18px;font-size:14px}.tools a{color:inherit;text-decoration:none;font-weight:550}.tools a:hover,.quick button:hover{color:var(--accent)}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quick button{border:1px solid var(--line);border-radius:6px;padding:5px 12px;font-size:14px}.quick button.sel{border-color:var(--accent);background:var(--on)}.utility{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.utility button{font-size:14px}.sum{word-break:break-word}#convert{width:100%;font-size:24px;text-align:left;margin:16px 0}
+@media(max-width:1100px){nav{position:static;transform:none;gap:16px}.tools{gap:9px}}@media(max-width:740px){.tools{gap:6px;font-size:13px}.brand{font-size:16px;gap:5px}.brand svg{width:26px}#theme{padding:5px}.quick button{padding:5px 9px}.tabs{gap:5px}.tabs svg{margin-right:4px}.tabs button{padding:10px 3px}.utility{gap:12px}footer{flex-wrap:wrap}}
+.opts{flex-wrap:wrap}#variants .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr))}#variants .opt{white-space:normal}.panel p{line-height:1.6}#gear{display:grid;place-items:center;width:28px;height:32px}
+#stamp{color:var(--sub);font-size:13px}
+dialog.drawer.manager{width:min(620px,100vw);padding:28px}
+.manager .mtabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:22px 0 16px}
+.mtabs button{font-size:14px;padding:0 0 12px;border-bottom:2px solid transparent}
+.mtabs .active{color:var(--accent);border-color:currentColor}
+.manager .toolbar{display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap}
+.manager .toolbar input{flex:1;min-width:110px}
+.manager input:not([type=checkbox]),.manager select{display:block;margin:5px 0;width:100%;height:43px;border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:var(--panel);text-align:left;font-size:15px;min-width:0}
+.manager .editgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.editgrid label{font-size:14px;min-width:0}
+.full{grid-column:1/-1}
+.manager .choice{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+.manager small{display:block;color:var(--sub);font-size:13px;margin-top:4px}
+.manager .choice strong{font-size:14px;white-space:nowrap}
+.manager .act{background:var(--fg);color:var(--bg);border-radius:9px;padding:11px 16px;font-size:14px}
+.manager .subtle{border-radius:9px;border:1px solid var(--line);padding:9px 13px;font-size:14px}
+.manager .warn{color:var(--accent)}
+.manager form{margin-top:18px}
+@media(max-width:600px){dialog.drawer.manager{padding:18px}.manager .mtabs{gap:12px}.manager .mtabs button{font-size:13px}.tools{gap:3px}.brand{font-size:14px}.tools a{font-size:12px}}
+</style>
+<header><div class=bar><div class=brand><svg viewBox="0 0 36 36" fill="currentColor"><path fill-rule="evenodd" d="M14 2H27L13 34H0L14 2M15 6L13 11H20L22 6M11 15L9 20H16L18 15M7 24L5 29H12L14 24"/><path d="M29 2H36L22 34H15Z"/></svg>LibTV 成本计算器</div><nav></nav><div class=tools><a href="https://www.libtv.com/" target="_blank" rel="noopener noreferrer">打开 LibTV</a><button id=gear aria-label="数据管理" title="数据管理" onclick="manage(0)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.7 2.7 2 .9 2.5-1.3 2.1 3.6-2 2v4.2l2 2-2.1 3.6-2.5-1.3-2 .9L14 22h-4l-.7-2.7-2-.9-2.5 1.3-2.1-3.6 2-2V9.9l-2-2 2.1-3.6 2.5 1.3 2-.9Z"/></svg></button><button id=theme aria-label="切换明暗主题"></button></div></div></header>
+<main></main><footer class=row><button id=stamp onclick="manage(3)"></button><div class=utility><button onclick="resetPage()">重置当前页</button><button onclick="info()">报价与会员优惠</button></div></footer>
+<div style="text-align:center;color:var(--sub);font-size:14px;padding:0 16px 32px">非官方估算工具 · 价格以 LibTV 生成前显示为准 · 修改仅保存在当前浏览器</div><dialog><div class=row><h3 id=title></h3><button onclick="dlg.close()" aria-label=关闭 style="font-size:26px">×</button></div><div id=content></div></dialog>
+<script src="prices.js"></script>
+<script>
+const $=x=>document.querySelector(x),dlg=$('dialog'),money=x=>'¥'+(Math.round(x*100+Math.abs(x*100)*Number.EPSILON*2)/100).toFixed(2),f=x=>x.toLocaleString('zh-CN',{maximumFractionDigits:2}),row=(a,b,c='item')=>`<div class="row ${c}"><span>${a}</span><span>${b}</span></div>`,label=(a,b)=>row(`<b>${a}</b>`,b,'field'),svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${d}"/></svg>`,groups='个人包月 个人包季 个人包年 团队月付 团队季付 团队年付 通用充值 专属模型卡 自定义'.split(' '),levels='无会员 入门版 标准版 进阶版 高级版 豪华版 至尊版'.split(' '),scopes=['通用','Seedance 2.5','SD 2.5 Flash','Seedance 2.0','MAGI']
+
+const source=window.LIBTV_DATA,key='libtv.manager.1',types=['视频','图片','音频'],sets=['models','plans','events'],clone=structuredClone
+if(!source){$('main').textContent='报价暂时加载失败，请刷新页面重试。';throw Error('missing data')}
+function today(){let d=new Date;return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function age(d){let n=(Date.parse(today())-Date.parse(d))/86400000;return n>30?'可能过期':n>7?'建议复核':'近期核实'}
+function clean(x){return String(x??'').replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0)+';')}
+function read(){try{return JSON.parse(localStorage.getItem(key))||{patch:{},history:[]}}catch{return {patch:{},history:[]}}}
+function merge(p){let c=clone(source)
+for(let k of sets)for(let a of p[k]||[]){let i=c[k].findIndex(b=>b.uid===a.uid);if(i<0)c[k].push(a);else c[k][i]=a}return c}
+let state=read(),catalog=merge(state.patch),M=[],P=[],customId=catalog.plans.length,tab=0,query='',day=''
+function refresh(){
+let now=today()
+if(now!==day){
+day=now
+M=catalog.models.map((a,id)=>({...a,id}))
+P=catalog.plans.map(a=>({...a}))
+for(let e of catalog.events){
+if(e.off||e.from>now)continue
+let a=(e.field=='cash'?P:M).find(x=>x.uid==e.target),k=e.field=='cash'?'p':e.field
+if(!a)continue
+if(e.to<now){a.expired=true;continue}
+a[k]=e.value;a.promos={...a.promos,[k]:e.n+' 至 '+e.to};a.promo=e.n;a.field=k;a.end=e.to
+}
+for(let a of P){
+if(a.g<6){a.c=a.m*a.d+a.b*3;a.note=`月发 ${f(a.m)} 分，共 ${a.d} 个月${a.b?'，前3月每月赠 '+f(a.b)+' 分':''}${a.r?'，续费 ¥'+a.r:''}${a.g>=3?'，每席':''}`}
+else a.note=a.gate+' · '+a.exp
+if(a.promo)a.note+=' · '+a.promo+' 至 '+a.end
+if(a.expired)a.note+=' · 活动结束，请复核'
+}
+if($('#stamp'))$('#stamp').textContent='● '+age(catalog.checked)+' · '+catalog.checked+'  ›'
+}
+}
+refresh()
+function statusLine(v,a){return [v.manual?'手动录入 '+v.date:age(v.date)+' '+v.date,v.promos?.[s.ref&&!v.t?'rp':'p']||'',a.promo&&!(s.renew&&a.r)?a.promo+' 至 '+a.end:'',v.expired||a.expired?'活动结束，基础价请复核':''].filter(Boolean).join(' · ')}
+function safe(c){
+let seen=new Set(),ids=new Set()
+const ok=(v)=>{if(!v)throw Error('数据不完整、存在重复规格或数值不符合要求，请检查后再保存。')}
+const num=(x,min=0)=>typeof x=='number'&&Number.isFinite(x)&&x>=min&&x<=1e8
+const date=x=>typeof x=='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)==x
+ok(c.version===1)
+for(let k of sets){
+ok(Array.isArray(c[k])&&c[k].length<=3000)
+for(let a of c[k]){
+ok(a&&typeof a=='object'&&typeof a.uid=='string'&&/^[a-z0-9-]+$/.test(a.uid)&&!ids.has(a.uid)&&typeof a.n=='string'&&a.n.trim()&&date(a.date))
+ids.add(a.uid)
+if(a.off!=null)ok(typeof a.off=='boolean');for(let [field,v] of Object.entries(a)){
+ok(/^[a-zA-Z]+$/.test(field)&&field!='constructor'&&(v===null||typeof v=='boolean'||num(v)||typeof v=='string'&&v.length<=250&&!/[<>"'&]/.test(v.replaceAll(' & ',' '))))
+}
+if(k=='models'){
+ok([0,1,2].includes(a.t)&&typeof a.l=='string'&&a.l.trim()&&Number.isInteger(a.d)&&a.d>=1&&a.d<=600&&[1,4].includes(a.b)&&[a.p,a.rp].every(x=>x==null||num(x)))
+let sig=JSON.stringify([a.t,a.n,a.l,a.d]);if(!a.off){ok(!seen.has(sig));seen.add(sig)}
+}else if(k=='plans'){
+ok(Number.isInteger(a.g)&&a.g<8&&num(a.p,.01))
+if(a.g<6)ok(levels.slice(1).includes(a.n)&&Number.isInteger(a.d)&&a.d>=1&&a.d<=36&&num(a.m,1)&&num(a.b)&&(!a.r||num(a.r,.01)))
+else ok(num(a.c,1)&&typeof a.gate=='string'&&typeof a.exp=='string')
+}else{
+ok(['cash','p','rp'].includes(a.field)&&date(a.from)&&date(a.to)&&a.from<=a.to&&num(a.value,a.field=='cash'?.01:0))
+let target=c[a.field=='cash'?'plans':'models'].find(v=>v.uid===a.target)
+ok(target&&(a.field!='rp'||!target.t&&target.d==5))
+if(!a.off&&c.events.some(b=>b!==a&&!b.off&&a.target==b.target&&a.field==b.field&&b.to>=a.from&&a.to>=b.from))throw Error('同一规格已有日期重叠的活动，请调整活动日期。')
+}
+}}
+ok(types.every((_,t)=>c.models.some(a=>a.t==t&&!a.off))&&c.plans.some(a=>!a.off))
+}
+function commit(c,msg){
+try{safe(c)
+let latest=read();if(latest.at!==state.at)throw Error('另一个页面已修改数据，请刷新后重试。')
+let patch={}
+for(let k of sets)patch[k]=c[k].filter(a=>JSON.stringify(a)!==JSON.stringify(source[k].find(b=>b.uid==a.uid)))
+let next={patch,at:Date.now(),history:[{time:new Date().toLocaleString('zh-CN'),msg,before:state.patch},...state.history].slice(0,20)}
+localStorage.setItem(key,JSON.stringify(next))
+let pid=pack().uid,oldCustom=s.pack==customId
+state=next;catalog=c;day='';refresh();customId=c.plans.length;custom()
+s.pack=oldCustom?customId:P.findIndex(a=>a.uid==pid&&!a.off)
+if(s.pack<0)s.pack=P.findIndex(a=>!a.off)
+for(let t=0;t<3;t++)if(!M[s.ids[t]]||M[s.ids[t]].off||M[s.ids[t]].t!=t)s.ids[t]=M.find(a=>!a.off&&a.t==t).id
+s.prices={};render();manage(tab,msg)
+}catch(e){alert('未保存。'+e.message)}
+}
+function summary(a,i){
+if(i==0)return types[a.t]+' · '+a.l+(a.t==0?' · '+a.d+'秒':a.t==1?' · '+a.b+'张':'')
+if(i==1)return groups[a.g]+' · '+f(a.g<6?a.m:a.c)+(a.g<6?' 分/月':' 分')
+let x=catalog[a.field=='cash'?'plans':'models'].find(b=>b.uid==a.target)
+return x.n+' · '+summary(x,a.field=='cash'?1:0)+' · '+a.from+' 至 '+a.to
+}
+function manage(i=0,msg=''){
+if(tab!==i)query=''
+tab=i
+popup('数据管理 · 仅本机',`<div class=mtabs>${['模型报价','充值套餐','活动优惠','更新与备份'].map((n,j)=>`<button class="${i==j?'active':''}" onclick="manage(${j})">${n}</button>`).join('')}</div>${msg?'<p class=warn>'+clean(msg)+'</p>':''}${i==3?historyView():`<div class=toolbar><input placeholder="搜索名称、规格或类型" value="${clean(query)}" oninput="query=this.value;listData()"><button class=act onclick="edit(-1)">＋ 新增${['模型','套餐','活动'][i]}</button></div><small>${['每行是一种规格。无报价请留空，0 仅用于已确认免费。','会员按月发放，充值卡按实际到账。','活动按本机日期生效，结束日当天有效。请填写最终价，避免重复打折。'][i]}</small><div id=records></div>`}`,true)
+dlg.classList.add('manager');if(i!=3)listData()
+}
+function listData(){
+$('#records').innerHTML=catalog[sets[tab]].map((a,i)=>{
+let desc=summary(a,tab),tag=a.off?'已停用':tab==2?(today()<a.from?'未开始':today()>a.to?'已结束':'进行中'):a.manual?'手动录入':age(a.date)
+if(!(a.n+desc+tag).toLowerCase().includes(query.trim().toLowerCase()))return ''
+let value=tab==1?'¥'+f(a.p):tab==2?(a.field=='cash'?'¥'+a.value:a.value+' 分'):a.p==null?'待核实':a.p+' 分'
+return `<button class=choice onclick="edit(${i})"><span>${a.n}<small>${desc}</small><small>${tag} · ${a.date}${!tab&&!a.t?' · 有参 '+(a.rp==null?'待核实':a.rp+' 分'):''}</small></span><strong>${value}　›</strong></button>`
+}).join('')||'<p>暂无记录</p>'
+}
+
+
+function edit(i){
+let k=sets[tab],a=catalog[k][i]||{date:today(),t:0,d:5,g:0,b:tab==0?1:0,from:today(),to:today()}
+let input=(key,title,type='text',required=true,extra='')=>`<label class="${type=='text'?'full':''}">${title}<input name="${key}" type="${type}" ${type=='number'?'min=0 step=any':''} ${required?'required':''} ${extra} value="${clean(a[key])}"></label>`
+let choice=(key,title,options,attrs='')=>`<label>${title}<select name="${key}" ${attrs}>${options.map((x,j)=>`<option value="${j}" ${a[key]==j?'selected':''}>${x}</option>`).join('')}</select></label>`
+let number=(k,n,r=true)=>input(k,n,'number',r)
+let fields=tab==0?choice('t','模型类型',types,'onchange="adapt()"')+input('l','规格名称，如 720P、标准画质')+number('d','输出时长（秒）')+choice('batch','每组张数',['1 张','4 张'])+number('p','基础积分（空为待核实）',false)+number('rp','5 秒参考素材报价',false)+input('mode','计价条件或备注','text',false)+input('rm','参考模式名称','text',false)
+:tab==1?choice('g','套餐类别',groups.slice(0,8),'onchange="adapt()"')+number('p','实际价格（元）')+number('m','每月积分')+number('d','发放月数')+number('b','前 3 个月每月加赠')+number('r','续费价（元，可留空）',false)+number('c','到账积分（含赠）')+input('gate','会员门槛，如「高级版及以上」')+input('exp','有效期与条件，如「30天 首购」')
+:choice('channel','优惠类型',['基础生成积分','5 秒参考视频积分','套餐首购价（元）'],'onchange="adapt()"')+'<label class=full>适用规格<select name=target required></select></label>'+number('value','活动最终价')+input('from','开始日期','date')+input('to','结束日期','date')
+popup((i<0?'新增':'编辑')+['模型规格','套餐','活动'][tab],`<form id=editor><div class=editgrid>${input('n',tab==1?'套餐名（会员请填标准版、进阶版、高级版、豪华版或至尊版）':'名称')}${fields}${input('date','本条核对日期','date',true,'max='+today())}<label class=full><input type=checkbox name=off ${a.off?'checked':''}> 停用此条</label></div><p>${['报价按单次任务填写。相同模型的新规格可用同一名称另建一条。','新增套餐默认用于计算和比价。请填写真实购买条件。','仅录入自己满足条件的活动。结束后恢复基础数据，缺少基础报价时显示待核实。'][tab]}</p><div class=toolbar><button class=act>保存修改</button><button type=button class=subtle onclick="manage(tab)">取消</button></div></form>`,true)
+dlg.classList.add('manager')
+let form=$('#editor'),el=form.elements
+if(tab==0)el.batch.value=a.b==4?1:0
+if(tab==1&&i<0)el.d.value=1
+if(tab==2)el.channel.value=Math.max(0,['p','rp','cash'].indexOf(a.field))
+adapt(a.target)
+form.onsubmit=e=>{
+e.preventDefault()
+let c=clone(catalog),o=i<0?{uid:'u'+crypto.randomUUID()}:clone(a)
+for(let x of el)if(x.name&&!x.disabled)o[x.name]=x.type=='checkbox'?x.checked:x.type=='number'?x.value===''?null:+x.value:x.value.trim()
+o.manual=true
+if(tab==0){
+o.t=+o.t;o.d=o.t?1:o.d;o.b=o.t==1&&+o.batch?4:1;delete o.batch
+o.mode=o.mode||'手动核价';o.rm=o.rm||'视频参考';if(o.t)o.rp=null
+if(o.p!==a.p)o.old=null;if(o.rp!==a.rp)o.ro=null
+}else if(tab==1){o.g=+o.g;if(o.g<6&&(!levels.slice(1).includes(o.n)||o.b&&o.d<3))return alert('请核对会员等级名称和赠送月数。')}
+else{o.field=['p','rp','cash'][o.channel];delete o.channel}
+if(i<0)c[k].push(o);else c[k][i]=o
+query='';commit(c,(o.off?'停用':i<0?'新增':'修改')+' · '+o.n)
+}
+}
+function adapt(uid){
+let el=$('#editor').elements
+function show(names,yes){for(let n of names.split(' ')){el[n].disabled=!yes;el[n].parentElement.hidden=!yes}}
+if(!tab){show('d rp rm',el.t.value==0);show('batch',el.t.value==1)}
+if(tab==1){show('m d b r',el.g.value<6);show('c gate exp',el.g.value>=6)}
+if(tab==2){let z=+el.channel.value
+el.target.innerHTML=catalog[z==2?'plans':'models'].filter(a=>!a.off&&(z!=1||!a.t&&a.d==5)).map(a=>`<option value="${a.uid}" ${a.uid==uid?'selected':''}>${a.n} · ${summary(a,z==2?1:0)}${z==2?' ¥'+a.p:''}</option>`).join('')}
+}
+function historyView(){return `<b>上次全面核价日期为 ${catalog.checked}</b><p>手动修改保存在当前浏览器中，优先于同条官方数据。换浏览器或移动文件前请导出。每次保存前自动保留一份，最多 20 份。</p>
+<div class=toolbar><button class=act onclick="downloadData()">导出数据</button><button class=subtle onclick="$('#importer').click()">导入 JSON</button><button class=subtle onclick="revert(-1)">使用官方数据</button></div><input type=file id=importer hidden accept=".json" onchange="importData(this.files[0])">
+<h4>本地记录</h4>${state.history.map((h,i)=>`<button class=choice onclick="revert(${i})"><span>${clean(h.msg)}<small>${h.time}</small></span><strong>恢复修改前</strong></button>`).join('')||'<p>暂无手动修改</p>'}<h4>官方更新</h4>${source.log.map(x=>'<p>'+clean(x)+'</p>').join('')}`}
+function downloadData(){let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(catalog,null,2)],{type:'application/json'}));link.download='LibTV-'+today()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)}
+function revert(i){if(confirm('恢复前将自动备份当前修改。确认继续？'))commit(merge(i<0?{}:state.history[i].before),i<0?'恢复官方数据':'恢复历史修改')}
+async function importData(file){if(!file)return
+try{if(file.size>2000000)throw Error()
+let c=JSON.parse(await file.text());safe(c)
+for(let k of sets)if(!source[k].every(a=>c[k].some(b=>a.uid==b.uid)))throw Error()
+if(confirm('导入 '+c.models.length+' 条模型规格、'+c.plans.length+' 个套餐和 '+c.events.length+' 个活动？原数据会先备份。'))commit(c,'导入数据')
+}catch{alert('导入失败，请选择本工具导出的完整 JSON 数据。当前数据未改变。')}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!=today())location.reload()})
+setInterval(()=>{if(day!=today()&&!dlg.open)location.reload()},30000)
+
+
+let s={dark:false,ref:false,t:0,ids:[(M.find(a=>!a.off&&a.n=="Seedance 2.6 Flash"&&a.l=="720P")||M.find(a=>!a.off&&!a.t)).id,(M.find(a=>!a.off&&a.n=='Seedream 4.6')||M.find(a=>!a.off&&a.t==1)).id,M.find(a=>!a.off&&a.t==2).id],sec:5,num:1,pack:0,cash:1999,points:45000,len:60,tries:3,pics:3,pic:true,extra:0,buffer:0,need:2736,balance:0,level:0,months:3,long:false,night:false,first:false,scope:0,renew:false}
+const benefits=catalog.benefits;const defaults=JSON.parse(JSON.stringify(s));s.prices={};try{Object.assign(s,JSON.parse(localStorage.getItem('libtv.v1')||'{}'))}catch{}
+if(s.modelUids)s.ids=s.modelUids.map(uid=>M.findIndex(a=>a.uid==uid));if(!s.audit3){s.ids=defaults.ids.slice();s.audit3=true};s.prices={};s.ref=!!s.ref
+ function known(a){if(a.off)return false;return a.t?a.p!=null:s.prices[a.id]||((s.ref?a.rp:a.p)!=null&&a.d==s.sec)}
+ function resetPage(){if(page==1)s.prices={};
+let keys=[['t','ref','ids','num','sec','prices'],['ref','len','sec','tries','pic','pics','buffer','extra','ids'],['need','long','balance','months','scope','level','night','first']][page]
+for(let k of keys)s[k]=k=='prices'?{}:JSON.parse(JSON.stringify(defaults[k]))
+if(!page){compare=0}
+render()
+}
+function convert(){
+popup('积分换算',`<p>按套餐积分全部用完估算。首购赠分仅限符合条件时计入，订阅积分每期有效 31 天。实付或到账不同，可在「我的套餐 → 自定义」填写。</p><select aria-label="换算基准" id=basis onchange="exchange()"><option>当前套餐 · ${groups[pack().g]} · ${pack().n} · ¥${(s.renew&&pack().r)||pack().p}</option><option>固定示例 · ¥66 / 1,500 积分</option></select><input id=convert type=number placeholder="输入积分" min=0 max=999999999 step=any oninput="exchange()"><b>常用积分</b><div class=quick>${[100,180,540,1000,1500,4600].map(n=>`<button onclick="$('#convert').value=${n};exchange()">${f(n)}</button>`).join('')}</div><div class=sum id=out aria-live=polite></div><p id=formula></p><button onclick="$('#convert').value='';exchange()">重置</button>`)
+exchange();$('#convert').focus()
+}
+function exchange(){let el=$('#convert'),n=+el.value,r=$('#basis').selectedIndex?66/1500:rate(),ok=el.value!==''&&el.validity.valid
+$('#out').textContent=ok?money(n*r):'¥ —'
+let a=pack(),standard=$('#basis').selectedIndex,renew=s.renew&&a.r,paid=standard?66:renew||a.p,total=standard?1500:renew?a.m*a.d:a.c
+$('#formula').textContent=(standard?'标准月卡':renew?'续费':a.g<6?'订阅期合计':'充值')+' ¥'+f(paid)+' ÷ '+f(total)+' 积分'+(ok?' × '+el.value+' 积分 ≈ '+money(n*r):' ≈ ¥'+Number(r.toFixed(7))+' / 积分')+(!standard&&a.g>=6?' · '+a.note:'')
+}
+let page=0,group=0,compare=0;function editPrice(){
+ let a=model(0)
+ popup('手填每秒积分',`<p>仅用于当前模型规格和参考条件，切换参考条件或重新打开时清除。</p><form onsubmit="event.preventDefault();updatePrice(+$('#price').value)"><input id=price type=number min=0.0001 max=999999 step=any required value="${s.prices[a.id]||''}"> 积分 / 秒<button class=primary>应用单价</button></form><button class=link onclick="updatePrice(null)">清除手填价</button>`)
+ }
+ function updatePrice(n){s.prices[model(0).id]=n;dlg.close();render()}
+function save(){s.modelUids=s.ids.map(id=>M[id].uid);s.packUid=pack().uid||"custom";try{localStorage.setItem('libtv.v1',JSON.stringify(s))}catch{}}
+function theme(){document.body.classList.toggle('dark',s.dark);$('#theme').innerHTML=svg(s.dark?'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2':'M21 14A9.5 9.5 0 0 1 10 2a10 10 0 1 0 11 12Z')}
+$('#theme').onclick=()=>{s.dark=!s.dark;theme();save()}
+function custom(){P[customId]={n:'自定义',g:8,p:s.cash,c:s.points,note:f(s.points)+' 积分'}}
+custom()
+const model=t=>M[s.ids[t]],pack=()=>P[s.pack],rate=()=>s.renew&&pack().r?pack().r/(pack().m*pack().d):pack().p/pack().c,base=a=>!known(a)?NaN:s.prices[a.id]?s.prices[a.id]*s.sec:s.ref&&!a.t?a.rp:a.p,scope=n=>({'Seedance 2.5 Flash':2,'Seedance 2.5':1,'Seedance 2.0 VIP':3,'MAGI-2':4,'MAGI-2.5':4})[n]||0,usable=(a,t)=>a.g!=7||a.n.startsWith(scopes[scope(model(t).n)]),cost=(x,t)=>!Number.isFinite(x)?"待核实":usable(pack(),t)?money(x*rate()):'不适用'
+function set(k,x){s[k]=x;render()}
+function go(i){page=i;render();scrollTo(0,0)}
+const opts=(arr,v,fn)=>`<div class=opts>${arr.map(([k,n])=>`<button class="opt ${v===k?'sel':''}" onclick="${fn.replace('@',k)}">${n}</button>`).join('')}</div>`,sel=(arr,v,fn)=>`<select onchange="${fn}">${arr.map((x,i)=>`<option value="${i}" ${i==v?'selected':''}>${x}</option>`).join('')}</select>`,check=(k,n)=>`<label><input type=checkbox ${s[k]?'checked':''} onchange="set('${k}',this.checked)"> ${n}</label>`
+function input(k,min=1,max=9999999){return `<input type=number aria-label="${k}" min=${min} max=${max} value=${s[k]} onchange="set('${k}',Math.min(${max},Math.max(${min},Math.round(+this.value))))" onkeydown="if(event.key=='Enter')this.blur()">`}
+function step(k,max=999,min=1){return `<div class=steps><button aria-label=减少 onclick="set('${k}',Math.max(${min},s.${k}-1))">−</button>${input(k,min,max)}<button aria-label=增加 onclick="set('${k}',Math.min(${max},s.${k}+1))">＋</button></div>`}
+function modelBtn(t){return `<button class="box row model" onclick="pick(${t})">${svg('M2 15Q7 3 12 12T22 9')} ${model(t).n}<i>⌄</i></button>`}
+function variants(t){let a=model(t),list=M.filter(v=>!v.off&&v.n==a.n&&v.t==t);return opts(list.filter(v=>v===(list.find(w=>w.l==v.l&&w.d==s.sec)||list.find(w=>w.l==v.l))).sort((x,y)=>parseInt(x.l.replace('4K','4000'))-parseInt(y.l.replace('4K','4000'))).map(v=>[v.id,v.l+`<small>${cost(base(v),t)}</small>`]),a.id,`choose(${t},@,false)`)}
+function limits(){let n=model(0).n;if(model(0).uid.startsWith('u')||model(0).manual)return [1,Math.max(60,model(0).d)];return n=='Kling 4.5 Preview'?[3,45]:n=='HappyWan'?[2,45]:n=='Wan 3.0'?[2,30]:['Seedance 2.6','Seedance 2.6 Flash','Seedance 2.5','MAGI-2','MAGI-2.5'].includes(n)?[4,30]:[1,60]}
+function settings(t){
+let a=model(t),[min,limit]=limits()
+return `<div class=field><div class=label>${t?'生成':'视频'}模型</div>${modelBtn(t)}</div><div class=field><div class=label>${t?'报价规格':'清晰度与模式'}</div><div id=variants>${variants(t)}</div></div>`+(t?`<p>${a.p==null?'待核实 · 无可靠报价':a.b==4?'按整组 4 张计价':t==2?'仅适用于所示示例，不是每秒单价':'按单张计价'} · 标准版${a.old?' · 划线 '+a.old+' 分':''}</p>`:`<div class=field>${opts([[0,'无参考视频'],[1,'有参考视频']],+s.ref,"s.prices={};set('ref',@)")}</div>`+label(page?'每个镜头时长':'视频时长',`<div class=flex>${step('sec',limit,min)} 秒</div>`)+`<div class=scale><input type=range aria-label="时长" min=${min} max=${limit} value=${s.sec} oninput="slide(+this.value)"><div class=ticks>${Array.from({length:limit-min+1},(_,j)=>{let i=j+min-1;return `<span style="height:${(i==min-1||i==limit-1||(i+1)%10==0)?17:8}px"><em>${(i==min-1||i==limit-1||(i+1)%10==0)?i+1+'s':''}</em></span>`}).join('')}</div></div><div class=quick id=quick>${[...new Set([5,10,15,30,45,60,...M.filter(v=>!v.off&&v.n==a.n&&v.p).map(v=>v.d)])].sort((x,y)=>x-y).filter(v=>v<=limit).map(v=>`<button class="${s.sec==v?'sel':''}" onclick="set('sec',${v})">${v} 秒</button>`).join('')}</div><p><span id=hint>${hint()}</span>　<button onclick="editPrice()">手填单价</button></p>`)
+}
+function hint(){let a=model(0);return s.prices[a.id]?'手填 '+s.prices[a.id]+' 分/秒':s.ref?(s.sec!=a.d?'此时长待核实':a.rp!=null?a.rm+' · 5秒参考 / '+a.d+'秒成片 · '+a.rp+' 分'+(a.ro?'（划线 '+a.ro+' 分）':''):'当前参考条件待核实，未套用文生价格'):a.p==null?'缺少素材或没有报价 · 待核实':(a.d!=s.sec?'此时长待核实 · ':'')+'标准版 '+a.d+' 秒 '+a.p+' 分'+(a.old?'（划线 '+a.old+' 分）':'')+' · '+a.mode}
+function slide(x){refresh();s.sec=x;syncSpec();document.querySelectorAll('#quick button').forEach(b=>b.classList.toggle('sel',parseInt(b.textContent)==x));$('[aria-label=sec]').value=x;$('#variants').innerHTML=variants(0);$('#hint').textContent=hint();$('aside').innerHTML=result();if(!page){compareRows();floating()}save()}
+function calc(){let shots=Math.ceil(s.len/s.sec),i=model(1),vp=shots*s.tries*base(model(0)),batches=s.pic?Math.ceil(s.pics/i.b)*shots:0,ip=batches*i.p;return {shots,vp,ip,batches,pts:Math.ceil((vp+ip+s.extra)*(1+s.buffer/100))}}
+function discount(){let a=pack();if(a.g>5)return '';let k=(a.g<3?'个人':'团队')+['月','季','年'][a.g%3]+'付 '+a.m+'分/月',v=benefits.find(b=>b[0]==k);return v?'<p>'+k+' · 会员中心限时优惠<br>'+v[1]+'。不重复打折，其他账号实际扣分待核实。</p>':''}
+function result(){
+let t=page?0:s.t,v=model(t),a=pack(),{shots,vp,ip,batches,pts}=calc(),ok=usable(a,t)&&!(page&&a.g==7&&(ip||s.extra))
+if(!page)pts=base(v)*s.num
+ if(!known(v)||page&&s.pic&&!known(model(1)))return '<div class=panel><b>报价待核实</b><p>此组合没有确认的积分，已暂停合计。请核对画布上的生成按钮。</p><button class=link onclick="drawer()">我的套餐 · '+a.n+' ›</button></div>'
+let math=page?`成片 ${s.len} 秒，每镜头 ${s.sec} 秒，向上取整为 ${shots} 个镜头。总积分含返工，向上取整。`:`${f(base(v))} 分 / ${t?'次':s.sec+' 秒'}，${t?'':s.sec+' 秒 × '}${s.num} 次，共 ${f(pts)} 分。`
+let detail=page?row('镜头数量',shots+' 个')+row('视频生成',shots*s.tries+' 次 / '+f(vp)+' 分')+row('分镜图片',batches*model(1).b+' 张 / '+f(ip)+' 分')+row('额外费用',s.extra+' 分')+row('预留返工',s.buffer+'%'):(t?'':row('生成单价',f(base(v)/s.sec)+' 积分 / 秒')+row('每秒成本',cost(base(v)/s.sec,t)))+row(v.b==4?'每组成本':['每条成本','每张成本','每次成本'][t],cost(base(v),t))
+return `<button class="row package" onclick="drawer()"><b>我的套餐</b><span>${a.n} · ¥${f(s.renew&&a.r?a.r:a.p)}${a.g<6?'/'+['月','季','年'][a.g%3]:''}${a.g>=3&&a.g<6?'/席':''}　›</span></button><div class=panel><b>${page?'预计制作成本':'预计生成成本'}</b><p>${!t&&s.prices[v.id]?'手填单价':'标准版计价基准'} · 套餐仅换算人民币</p><p>${statusLine(v,a)}</p>${ok?`<div class=sum><small>¥</small>${money(pts*rate()).slice(1)}</div>`:'<p class=notice>专属卡无法覆盖全部项目，请切换通用套餐。</p>'}<span class=sub>消耗 ${f(pts)} 积分</span><div class=cut>${detail}${row('积分单价','¥'+Number(rate().toFixed(6)))}</div><details><summary>怎么算的？</summary><p>${math} 每积分 ¥${rate().toFixed(6)}。</p><p>${a.note}。按积分用完折算，未重复叠加会员优惠。</p>${discount()}</details></div>`+(page?`<button class=primary onclick="s.need=${pts};s.long=false;s.scope=${ip||s.extra?0:scope(v.n)};go(2)">看看怎么充更划算</button>`:'<button class=link onclick="go(1)">计算短片预算</button>')
+}
+function single(){return `<div id=float></div><div class="grid single"><section><div class=tabs>${['视频','图片','音频'].map((n,i)=>`<button class="${i==s.t?'active':''}" onclick="s.num=1;set('t',${i})">${svg(['M3 5h12v14H3zM15 10l6-4v12l-6-4','M3 3h18v18H3zM3 17l6-6 4 4 3-3 5 5M15 7h1','M2 10v4m5-9v14m5-17v20m5-16v12m5-9v6'][i])}${n}</button>`).join('')}<button onclick="convert()">积分换算</button></div>${settings(s.t)}${label(model(s.t).b==4?'生成组数':'生成数量',step('num'))}</section><aside>${result()}</aside></div><details class=wide><summary>换个套餐多少钱？</summary><p>固定标准版消耗，只比较积分单价。其他会员实际扣分待核实。</p>${sel(groups.slice(0,8),compare,'compare=+this.value;compareRows()')}<div id=compare></div></details><button class="link mini" onclick="go(1)">计算短片预算</button>`}
+function compareRows(){if(!known(model(s.t))){$("#compare").textContent="积分待核实";return}$('#compare').innerHTML=P.filter(a=>!a.off&&a.g==compare&&usable(a,s.t)).map(a=>row(`${a.n} · ¥${f(a.p)}<small style="display:block">${a.note}</small>`,money(base(model(s.t))*s.num*a.p/a.c))).join('')||'<p>当前模型没有匹配的专属卡。</p>'}
+function budget(){return `<div class=hero><h1>你的短片有多长？</h1>${input('len',1,36000)} 秒<br><br>${opts([30,60,180,300].map(x=>[x,x<60?'30 秒':x/60+' 分钟']),s.len,"set('len',@)")}</div><div class=grid><section>${settings(0)}${label('每镜头平均生成几次？',step('tries'))}<div class=field>${check('pic','包含分镜图片')}</div>${s.pic?`<div class=formline>${modelBtn(1)}${label('每镜头图片数',step('pics'))}<p>${model(1).l}，按每次 ${model(1).b} 张向上取整</p></div>`:''}<details id=more><summary>更多设置</summary>${label('配音等额外积分',input('extra',0))}${label('返工预留（%）',input('buffer',0,100))}</details></section><aside>${result()}</aside></div>`}
+
+
+function popup(n,html,drawer=false){dlg.className=drawer?'drawer':'';$('#title').textContent=n;$('#content').innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function pick(t){popup('选择'+['视频','图片','音频'][t]+'模型',`<input id=find class=box placeholder="搜索模型或简称" oninput="search(${t},this.value)"><div id=list></div>`);search(t,'');$('#find').focus()}
+function search(t,q){let seen=new Set();$('#list').innerHTML=M.filter(a=>!a.off&&a.t==t).map(a=>{
+let n=a.n,word=n.toLowerCase().replace(/kling/,'可灵 kling').replace(/seedance/,'sd 即梦 seedance').replace(/seedream/,'即梦 seedream').replace(/hailuo/,'海螺 hailuo').replace(/wan/,'万相 wan')
+if(!word.includes(q.trim().toLowerCase())||seen.has(n))return ''
+seen.add(n);let v=M.find(b=>!b.off&&b.n==n&&b.l==model(t).l)||a
+return `<button class="choice row" onclick="choose(${t},${v.id},true)"><span>${n}<small>${[...new Set(M.filter(b=>!b.off&&b.n==n).map(b=>b.l))].join(' / ')}</small></span>${v.id==s.ids[t]?'✓':'›'}</button>`}).join('')||'<p>没有找到匹配项</p>'}
+function choose(t,id,reset){if(!t&&reset)s.sec=M[id].d;s.ids[t]=id;dlg.close();render()}
+function drawer(){group=pack().g;showPlans()}
+function showPlans(){
+popup('我的套餐',sel(groups,group,'group=+this.value;showPlans()')+(group==8?`<form onsubmit="event.preventDefault();s.cash=+$('#cash').value;s.points=+$('#points').value;custom();use(customId)">${label('实际支付（元）',`<input required id=cash type=number min=.01 max=9999999 step=.01 value=${s.cash}>`)}${label('到账总积分（含赠）',`<input required id=points type=number min=1 max=99999999 value=${s.points}>`)}<button class=primary>使用这个价格</button></form>`:`<p>按到账积分全部用完换算。${group<3?check('renew','使用续费价（若有）'):''}</p>`+P.map((a,i)=>{
+if(a.off||a.g!=group)return ''
+let rp=s.renew&&a.r,price=rp||a.p,c=rp?a.m*a.d:a.c
+return `<button class="choice row" onclick="use(${i})"><span>${a.n}　${f(c)} 分<small>${a.note}</small><small>¥${(price/c).toFixed(5)} / 分</small></span><strong>${s.pack==i?'✓ ':''}¥${f(price)}</strong></button>`}).join('')),true)
+let ck=$('dialog input[type=checkbox]');if(ck)ck.onchange=()=>{s.renew=ck.checked;render();showPlans()}}
+function use(i){s.pack=i;dlg.close();render()}
+function info(){popup('报价与会员优惠',`<p>${catalog.checked} · LibTV 标准版生成前报价，不代表实际扣费。仅覆盖所示规格，赠送、限时折扣与参考素材可能改变结果。未确认的项目暂停合计。参考视频为 1280×720、5 秒无声测试片，其他素材长度不适用。图片默认 16:9，音频按示例任务。</p><p>会员中心的「有参」不能直接视为任意参考视频。以下是会员页明示折扣，未对画布报价二次打折。未列出的组合待核实。</p>${benefits.map(([n,v])=>'<h4>'+n+'</h4><p>'+v+'</p>').join('')}`,true)}
+function recommendations(){
+let results=[],months=s.long?s.months:1
+for(let a of [null,...P.filter(x=>x.g<3&&!x.off)]){
+let level=a?levels.indexOf(a.n):s.level,cycles=a?Math.ceil(months/a.d):0
+let price=a?a.p+(cycles-1)*(a.r||a.p):0,def=[],remain=0
+for(let i=0;i<months;i++){let available=(i?0:s.balance)+(a?a.m+(i<3?a.b:0):0);def.push(Math.max(0,s.need-available));remain+=Math.max(0,available-s.need)}
+let gap=def.reduce((x,y)=>x+y,0),name=a?`${a.n} ${groups[a.g].slice(2)} · ${f(a.m)} 分/月`:''
+function add(label,x,left,note){results.push({name:label,price:price+x,left:left+remain,note:(a?`购买 ${cycles} 期，共覆盖 ${a.d*cycles} 个月。`:'')+note})}
+if(!gap){add(name||'当前余额足够',0,0,'无需额外补分。');continue}
+if(level>0&&gap<=499995){let points=Math.max(600,Math.ceil(gap/15)*15);add((name?name+' + ':'')+'自定义充值',points/15,points-gap,`补 ${f(points)} 分，按 15 分/元估算。`)}
+for(let b of P.filter(x=>[6,7].includes(x.g)&&!x.off)){
+if(b.n=='自定义示例'||(b.g==7&&!b.n.startsWith(scopes[s.scope]))||(!s.night&&b.n.includes('闲时'))||(!s.first&&b.exp.includes('首购')))continue
+let min=levels.findIndex(x=>b.gate.startsWith(x));if(min<0||level<min||b.c<gap)continue
+let life=b.exp.includes('30天')?1:b.exp.includes('6个月')?6:24
+if(def.findLastIndex((x)=>x>0)-def.findIndex(x=>x>0)>=life)continue
+add((name?name+' + ':'')+b.n,b.p,b.c-gap,`补 ${f(b.c)} 分，${b.note}。`)
+}}
+return results.sort((a,b)=>a.price-b.price||a.left-b.left)
+}
+function recommend(){
+let r=recommendations(),card=(a,i)=>`<div class=result>${i==0?'<p>候选中新增支出最低</p>':''}<div class=row><b>${a.name}</b><strong>¥${f(a.price)}</strong></div><p>${a.note}预计未用 ${f(a.left)} 分（含过期）。</p></div>`
+return `<div class=aux><div class=hero><h1>怎么充值更划算？</h1>${opts([[0,'只做一个项目'],[1,'每月都用']],+s.long,"set('long',!!@)")}</div><div class=grid><section>${label(s.long?'每月需要积分':'项目需要积分',input('need',0,99999999))}<button class=link onclick="go(1)">从项目预算带入 ↗</button>${label('本月可用余额',input('balance',0,99999999))}${s.long?label('使用月数',step('months',12)):''}<div class=field>当前会员（用于购卡资格）${sel(levels,s.level,"set('level',+this.value)")}</div>积分用途${sel(['混合使用或其他模型',...scopes.slice(1).map(x=>'仅 '+x)],s.scope,"set('scope',+this.value)")}<p>${check('first','符合首购赠分条件')}</p>${s.scope==4?check('night','只在北京时间 0–8 点使用'):''}</section><section><p>预计新增支出 · ${s.long?s.months+' 个月':'本次项目'}</p>${r.length?card(r[0],0):'<p>没有足额方案，请拆分需求或向平台询价。</p>'}${r.length>1?`<details><summary>其他可行方案（${r.length-1}）</summary>${r.slice(1).map((a,i)=>card(a,i+1)).join('')}</details>`:''}<details><summary>推荐范围与假设</summary><p>比较个人订阅（首期及续费）、单张合资格卡、自定义充值，以及新订阅搭配一张卡或一次补分。按整期付款，不考虑升级差价、多卡组合、团队、折扣叠加或未来价格变化。</p><p>现有余额仅本月使用，后续不自动续原会员。假定购卡资格有效，月积分不结转，按需购卡。未用分不含需求期结束后才到账的额度。推荐仅供估算。</p></details></section></div></div>`
+}
+function syncSpec(){let a=model(0),b=M.find(v=>!v.off&&v.n==a.n&&v.l==a.l&&v.d==s.sec)||M.find(v=>!v.off&&v.n==a.n&&v.l==a.l);if(b)s.ids[0]=b.id}function render(){refresh();if(!P[s.pack]||P[s.pack].off)s.pack=P.findIndex(a=>!a.off);for(let t=0;t<3;t++)if(!M[s.ids[t]]||M[s.ids[t]].off||M[s.ids[t]].t!=t)s.ids[t]=M.find(a=>!a.off&&a.t==t).id;syncSpec();let [min,max]=limits();s.sec=Math.min(max,Math.max(min,s.sec));let open=$('#more')?.open,wide=$('.wide')?.open;$('nav').innerHTML=['生成成本','项目预算','套餐推荐'].map((n,i)=>`<button onclick="go(${i})" class="${page==i?'active':''}">${n}</button>`).join('');$('main').innerHTML=[single,budget,recommend][page]();if(!page){compareRows();$('.wide').open=!!wide}if(page==1)$('#more').open=!!open;save()}
+function floating(){if(!page&&!known(model(s.t))){$("#float").className="";return}
+if(!$('#float'))return
+let x=$('.sum')
+$('#float').className=x&&x.getBoundingClientRect().bottom<0?'show':''
+$('#float').textContent=x?'预计生成成本　'+x.textContent+'　 /　'+f(base(model(s.t))*s.num)+' 积分':''
+}
+window.addEventListener('scroll',floating,{passive:true})
+if(s.packUid)s.pack=s.packUid=='custom'?customId:Math.max(0,P.findIndex(a=>a.uid==s.packUid))
+theme();render()
+
+</script></html>
