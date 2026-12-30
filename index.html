@@ -33,12 +33,12 @@ dialog.drawer.manager{width:min(620px,100vw);padding:28px}
 </style>
 <header><div class=bar><div class=brand><svg viewBox="0 0 36 36" fill="currentColor"><path fill-rule="evenodd" d="M14 2H27L13 34H0L14 2M15 6L13 11H20L22 6M11 15L9 20H16L18 15M7 24L5 29H12L14 24"/><path d="M29 2H36L22 34H15Z"/></svg>LibTV 成本计算器</div><nav></nav><div class=tools><a href="https://www.libtv.com/" target="_blank" rel="noopener noreferrer">打开 LibTV</a><button id=gear aria-label="数据管理" title="数据管理" onclick="manage(0)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.7 2.7 2 .9 2.5-1.3 2.1 3.6-2 2v4.2l2 2-2.1 3.6-2.5-1.3-2 .9L14 22h-4l-.7-2.7-2-.9-2.5 1.3-2.1-3.6 2-2V9.9l-2-2 2.1-3.6 2.5 1.3 2-.9Z"/></svg></button><button id=theme aria-label="切换明暗主题"></button></div></div></header>
 <main></main><footer class=row><button id=stamp onclick="manage(3)"></button><div class=utility><button onclick="resetPage()">重置当前页</button><button onclick="info()">报价与会员优惠</button></div></footer>
-<div style="text-align:center;color:var(--sub);font-size:14px;padding:0 16px 32px">非官方估算工具 · 价格以 LibTV 生成前显示为准 · 修改仅保存在当前浏览器</div><dialog><div class=row><h3 id=title></h3><button onclick="dlg.close()" aria-label=关闭 style="font-size:26px">×</button></div><div id=content></div></dialog>
+<div style="text-align:center;color:var(--sub);font-size:14px;padding:0 16px 32px">非官方估算工具 · 价格以 LibTV 生成前显示为准 · 修改仅保存在当前浏览器</div><div style="text-align:center;font-size:14px;color:var(--sub);margin:-20px auto 30px" id="sync-note" role="status">正在核对线上报价…</div><dialog><div class=row><h3 id=title></h3><button onclick="dlg.close()" aria-label=关闭 style="font-size:26px">×</button></div><div id=content></div></dialog>
 <script src="prices.js"></script>
 <script>
 const $=x=>document.querySelector(x),dlg=$('dialog'),money=x=>'¥'+(Math.round(x*100+Math.abs(x*100)*Number.EPSILON*2)/100).toFixed(2),f=x=>x.toLocaleString('zh-CN',{maximumFractionDigits:2}),row=(a,b,c='item')=>`<div class="row ${c}"><span>${a}</span><span>${b}</span></div>`,label=(a,b)=>row(`<b>${a}</b>`,b,'field'),svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${d}"/></svg>`,groups='个人包月 个人包季 个人包年 团队月付 团队季付 团队年付 通用充值 专属模型卡 自定义'.split(' '),levels='无会员 入门版 标准版 进阶版 高级版 豪华版 至尊版'.split(' '),scopes=['通用','Seedance 2.5','SD 2.5 Flash','Seedance 2.0','MAGI']
 
-const source=window.LIBTV_DATA,key='libtv.manager.1',types=['视频','图片','音频'],sets=['models','plans','events'],clone=structuredClone
+let source=window.LIBTV_DATA;const key='libtv.manager.1',types=['视频','图片','音频'],sets=['models','plans','events'],clone=structuredClone
 if(!source){$('main').textContent='报价暂时加载失败，请刷新页面重试。';throw Error('missing data')}
 function today(){let d=new Date;return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function age(d){let n=(Date.parse(today())-Date.parse(d))/86400000;return n>30?'可能过期':n>7?'建议复核':'近期核实'}
@@ -46,6 +46,50 @@ function clean(x){return String(x??'').replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0
 function read(){try{return JSON.parse(localStorage.getItem(key))||{patch:{},history:[]}}catch{return {patch:{},history:[]}}}
 function merge(p){let c=clone(source)
 for(let k of sets)for(let a of p[k]||[]){let i=c[k].findIndex(b=>b.uid===a.uid);if(i<0)c[k].push(a);else c[k][i]=a}return c}
+const cacheKey='libtv.verified.catalog.v1'
+const upstream='https://raw.githubusercontent.com/hongjieshi82-crypto/libtv-cost-calculator/main/prices.js'
+function parseRelease(text){
+ const prefix='window.LIBTV_DATA = '
+ if(!text.startsWith(prefix)||text.length>2000000)throw Error('报价格式无效')
+ const next=JSON.parse(text.slice(prefix.length).trim().replace(/;$/,''))
+ safe(next)
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(next.checked)||!Array.isArray(next.benefits)||!Array.isArray(next.log))throw Error('缺少报价信息')
+ for(let k of ['models','plans'])if(!window.LIBTV_DATA[k].every((a,i)=>next[k][i]?.uid===a.uid))throw Error('索引有变')
+ if(!next.benefits.every(a=>Array.isArray(a)&&a.length===2&&a.every(x=>typeof x=='string'&&!/[<>]/.test(x))))throw Error('权益格式无效')
+ return next
+}
+let remoteNote='正在核对线上报价…'
+function syncNote(msg){remoteNote=msg;document.getElementById('sync-note').textContent=msg}
+try{let saved=localStorage.getItem(cacheKey);if(saved)source=parseRelease(saved)}catch{}
+let fetching=false
+async function checkRemote(){
+ if(fetching)return
+ fetching=true
+ try{
+  let res=await fetch(upstream,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)})
+  if(!res.ok)throw Error()
+  let raw=await res.text(),next=parseRelease(raw)
+  if(JSON.stringify(next)!==JSON.stringify(source)){
+   const old=source
+   source=next
+   try{let updated=merge(state.patch);safe(updated);catalog=updated}
+   catch{source=old;throw Error()}
+   const savedPack=pack().uid,customPack=s.pack==customId
+   const selected=s.ids.map(id=>M[id].uid)
+   day='';refresh();customId=P.length;custom()
+   s.pack=customPack?customId:P.findIndex(x=>x.uid==savedPack)
+   s.ids=selected.map(uid=>M.findIndex(x=>x.uid==uid))
+   benefits=source.benefits
+   s.prices={}
+   if(dlg.open)dlg.close()
+   render()
+  }
+  try{localStorage.setItem(cacheKey,raw)}catch{}
+  syncNote('已同步 GitHub 报价 · '+(source.release||source.checked))
+ }catch{syncNote('同步暂不可用 · 沿用已保存报价 '+(source.release||source.checked))}
+ finally{fetching=false}
+}
+
 let state=read(),catalog=merge(state.patch),M=[],P=[],customId=catalog.plans.length,tab=0,query='',day=''
 function refresh(){
 let now=today()
@@ -192,7 +236,7 @@ setInterval(()=>{if(day!=today()&&!dlg.open)location.reload()},30000)
 
 
 let s={dark:false,ref:false,t:0,ids:[(M.find(a=>!a.off&&a.n=="Seedance 2.6 Flash"&&a.l=="720P")||M.find(a=>!a.off&&!a.t)).id,(M.find(a=>!a.off&&a.n=='Seedream 4.6')||M.find(a=>!a.off&&a.t==1)).id,M.find(a=>!a.off&&a.t==2).id],sec:5,num:1,pack:0,cash:1999,points:45000,len:60,tries:3,pics:3,pic:true,extra:0,buffer:0,need:2736,balance:0,level:0,months:3,long:false,night:false,first:false,scope:0,renew:false}
-const benefits=catalog.benefits;const defaults=JSON.parse(JSON.stringify(s));s.prices={};try{Object.assign(s,JSON.parse(localStorage.getItem('libtv.v1')||'{}'))}catch{}
+let benefits=catalog.benefits;const defaults=JSON.parse(JSON.stringify(s));s.prices={};try{Object.assign(s,JSON.parse(localStorage.getItem('libtv.v1')||'{}'))}catch{}
 if(s.modelUids)s.ids=s.modelUids.map(uid=>M.findIndex(a=>a.uid==uid));if(!s.audit3){s.ids=defaults.ids.slice();s.audit3=true};s.prices={};s.ref=!!s.ref
  function known(a){if(a.off)return false;return a.t?a.p!=null:s.prices[a.id]||((s.ref?a.rp:a.p)!=null&&a.d==s.sec)}
  function resetPage(){if(page==1)s.prices={};
@@ -300,5 +344,10 @@ $('#float').textContent=x?'预计生成成本　'+x.textContent+'　 /　'+f(bas
 window.addEventListener('scroll',floating,{passive:true})
 if(s.packUid)s.pack=s.packUid=='custom'?customId:Math.max(0,P.findIndex(a=>a.uid==s.packUid))
 theme();render()
+if(location.protocol==='https:'||location.protocol==='http:'){
+ checkRemote()
+ setInterval(()=>{if(!document.hidden&&!dlg.open)checkRemote()},900000)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dlg.open&&!fetching)checkRemote()})
+}else syncNote('离线版 · 使用随附报价')
 
 </script></html>

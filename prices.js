@@ -1,5 +1,6 @@
 window.LIBTV_DATA = {
   "version": 1,
+  "release": "2026-12-30.1",
   "checked": "2026-12-30",
   "models": [
     {
