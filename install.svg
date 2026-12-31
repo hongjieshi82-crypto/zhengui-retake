@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 368" width="704" height="368" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#262421"><rect width="704" height="368" rx="14" fill="#faf9f6"/><g transform="translate(28 37)"><text y="2" font-size="18" font-weight="bold"><tspan fill="#bf410e">01  </tspan>下载后解压</text><g transform="translate(0 16)"><rect width="308" height="110" rx="12" fill="#eeece7"/><rect x="19" y="12" width="270" height="32" rx="7" fill="white"/>
+<path d="M32 18h12l6 6v14H32z" fill="#eae6df" stroke="#8b8780"/><path d="M40 19v14" stroke="#595955" stroke-width="3" stroke-dasharray="2 1"/>
+<text x="63" y="33">retake-extension.zip</text>
+<path d="M40 47v12m-5-5 5 5 5-5" fill="none" stroke="#525252" stroke-width="2"/>
+<rect x="19" y="64" width="270" height="34" rx="7" fill="#fff4ea" stroke="#f05a21" stroke-width="2"/>
+<path d="M30 72h10l4 4h11v14H30z" fill="#fa672e"/><text x="63" y="86" font-weight="700">retake-extension</text></g></g><g transform="translate(368 37)"><text y="2" font-size="18" font-weight="bold"><tspan fill="#bf410e">02  </tspan>打开扩展管理</text><g transform="translate(0 16)"><rect width="308" height="110" rx="12" fill="#eeece7"/><rect x="12" y="10" width="284" height="90" rx="11" fill="#fff"/>
+<text x="25" y="37" font-weight="700">扩展程序</text><text x="167" y="36" font-size="13">开发者模式</text>
+<rect x="242" y="21" width="38" height="21" rx="11" fill="#1568e8"/><circle cx="269" cy="31.5" r="8" fill="#fff"/>
+<rect x="23" y="53" width="174" height="33" rx="16" fill="#fff2e8" stroke="#f05a21" stroke-width="2"/>
+<text x="110" y="75" text-anchor="middle" font-size="14" font-weight="700">加载未打包的扩展程序</text><path d="M235 69h-26m7-7-7 7 7 7" fill="none" stroke="#f05a21" stroke-width="3"/></g></g><g transform="translate(28 211)"><text y="2" font-size="18" font-weight="bold"><tspan fill="#bf410e">03  </tspan>选中整个文件夹</text><g transform="translate(0 16)"><rect width="308" height="110" rx="12" fill="#eeece7"/><rect x="12" y="9" width="284" height="92" rx="8" fill="#fff"/>
+<rect x="22" y="18" width="264" height="27" rx="5" fill="#1768d4"/>
+<path d="M30 23h8l3 3h11v12H30z" fill="#d9edff"/>
+<text x="61" y="37" fill="white" font-weight="700">retake-extension</text>
+<path d="M40 48v12h11" stroke="#a7a6a1" fill="none" stroke-width="1.6"/>
+<text x="60" y="65" font-size="14" fill="#636365">manifest.json</text>
+<path d="M181 84h27m-7-7 7 7-7 7" stroke="#f05a21" stroke-width="3" fill="none"/>
+<rect x="219" y="72" width="65" height="23" rx="6" fill="#1768d4"/><text x="251" y="89" font-size="14" text-anchor="middle" fill="white">选择</text></g></g><g transform="translate(368 211)"><text y="2" font-size="18" font-weight="bold"><tspan fill="#bf410e">04  </tspan>刷新 LibTV，设置单价</text><g transform="translate(0 16)"><rect width="308" height="110" rx="12" fill="#eeece7"/><rect x="12" y="9" width="284" height="92" rx="10" fill="#1e1e1d"/>
+<text x="27" y="36" font-weight="700" fill="white">帧贵 RE<tspan fill="#ff713d">:</tspan>TAKE</text>
+<rect x="164" y="18" width="115" height="28" rx="14" fill="#343434" stroke="#ff8151"/><path d="m178 39 7-14h6l-7 14zm9 0 7-14h3l-7 14z" fill="#ff713d"/><text x="205" y="37" font-size="14" fill="white">设置单价</text>
+<rect x="26" y="57" width="254" height="32" rx="8" fill="#ff7942"/><text x="153" y="78" font-weight="700" text-anchor="middle">保存并使用</text></g></g></svg>
