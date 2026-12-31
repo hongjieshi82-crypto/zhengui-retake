@@ -30,6 +30,19 @@ dialog.drawer.manager{width:min(620px,100vw);padding:28px}
 .manager .warn{color:var(--accent)}
 .manager form{margin-top:18px}
 @media(max-width:600px){dialog.drawer.manager{padding:18px}.manager .mtabs{gap:12px}.manager .mtabs button{font-size:13px}.tools{gap:3px}.brand{font-size:14px}.tools a{font-size:12px}}
+
+#variants:has(.audio-name){container-type:inline-size}
+#variants .opts:has(.audio-name){align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}
+#variants .opts:has(.audio-name):has(:only-child){grid-template-columns:1fr}
+#variants .opt:has(.audio-name){display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 5px 13px;line-height:1.35;gap:4px}
+.audio-name{font-size:16px;font-weight:600;text-wrap:balance}
+.audio-detail{font-size:14px;font-weight:400;color:var(--sub);text-wrap:balance}
+#variants .opt .audio-price{font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--fg);font-variant-numeric:tabular-nums;margin-top:auto;padding-top:5px;overflow-wrap:anywhere}
+#variants .opt.sel .audio-price{color:#bb3906}
+body.dark #variants .opt.sel .audio-price{color:#ff935c}
+#variants .opt .audio-pending{font-size:15px;color:var(--sub);margin-top:auto;padding-top:6px}
+@container (min-width:510px){#variants .opts:has(.audio-name):has(:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width:232px){#variants .opts:has(.audio-name){grid-template-columns:1fr}}
 </style>
 <header><div class=bar><div class=brand><svg viewBox="0 0 36 36" fill="currentColor"><path fill-rule="evenodd" d="M14 2H27L13 34H0L14 2M15 6L13 11H20L22 6M11 15L9 20H16L18 15M7 24L5 29H12L14 24"/><path d="M29 2H36L22 34H15Z"/></svg>LibTV 成本计算器</div><nav></nav><div class=tools><a href="https://www.libtv.com/" target="_blank" rel="noopener noreferrer">打开 LibTV</a><button id=gear aria-label="数据管理" title="数据管理" onclick="manage(0)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.7 2.7 2 .9 2.5-1.3 2.1 3.6-2 2v4.2l2 2-2.1 3.6-2.5-1.3-2 .9L14 22h-4l-.7-2.7-2-.9-2.5 1.3-2.1-3.6 2-2V9.9l-2-2 2.1-3.6 2.5 1.3 2-.9Z"/></svg></button><button id=theme aria-label="切换明暗主题"></button></div></div></header>
 <main></main><footer class=row><button id=stamp onclick="manage(3)"></button><div class=utility><button onclick="resetPage()">重置当前页</button><button onclick="info()">报价与会员优惠</button></div></footer>
@@ -271,7 +284,13 @@ const opts=(arr,v,fn)=>`<div class=opts>${arr.map(([k,n])=>`<button class="opt $
 function input(k,min=1,max=9999999){return `<input type=number aria-label="${k}" min=${min} max=${max} value=${s[k]} onchange="set('${k}',Math.min(${max},Math.max(${min},Math.round(+this.value))))" onkeydown="if(event.key=='Enter')this.blur()">`}
 function step(k,max=999,min=1){return `<div class=steps><button aria-label=减少 onclick="set('${k}',Math.max(${min},s.${k}-1))">−</button>${input(k,min,max)}<button aria-label=增加 onclick="set('${k}',Math.min(${max},s.${k}+1))">＋</button></div>`}
 function modelBtn(t){return `<button class="box row model" onclick="pick(${t})">${svg('M2 15Q7 3 12 12T22 9')} ${model(t).n}<i>⌄</i></button>`}
-function variants(t){let a=model(t),list=M.filter(v=>!v.off&&v.n==a.n&&v.t==t);return opts(list.filter(v=>v===(list.find(w=>w.l==v.l&&w.d==s.sec)||list.find(w=>w.l==v.l))).sort((x,y)=>parseInt(x.l.replace('4K','4000'))-parseInt(y.l.replace('4K','4000'))).map(v=>[v.id,v.l+`<small>${cost(base(v),t)}</small>`]),a.id,`choose(${t},@,false)`)}
+function audioQuote(v){
+ const label=v.l.replace(/^中文旁白\s+/, '中文旁白 · ').replace(/^纯乐器\s+/, '纯乐器 · ')
+ const [name,...parts]=label.split('·').map(x=>x.trim())
+ const price=cost(base(v),2)
+ return '<span class="audio-name">'+clean(name)+'</span>'+(parts.length?'<span class="audio-detail">'+clean(parts.join(' · '))+'</span>':'')+'<small class="'+(price.startsWith('¥')?'audio-price':'audio-pending')+'">'+price+'</small>'
+}
+function variants(t){let a=model(t),list=M.filter(v=>!v.off&&v.n==a.n&&v.t==t);return opts(list.filter(v=>v===(list.find(w=>w.l==v.l&&w.d==s.sec)||list.find(w=>w.l==v.l))).sort((x,y)=>parseInt(x.l.replace('4K','4000'))-parseInt(y.l.replace('4K','4000'))).map(v=>[v.id,t===2?audioQuote(v):v.l+`<small>${cost(base(v),t)}</small>`]),a.id,`choose(${t},@,false)`)}
 function limits(){let n=model(0).n;if(model(0).uid.startsWith('u')||model(0).manual)return [1,Math.max(60,model(0).d)];return n=='Kling 4.5 Preview'?[3,45]:n=='HappyWan'?[2,45]:n=='Wan 3.0'?[2,30]:['Seedance 2.6','Seedance 2.6 Flash','Seedance 2.5','MAGI-2','MAGI-2.5'].includes(n)?[4,30]:[1,60]}
 function settings(t){
 let a=model(t),[min,limit]=limits()
