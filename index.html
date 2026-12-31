@@ -444,7 +444,12 @@ $('#float').textContent=x?'预计生成成本　'+x.textContent+'　 /　'+f(bas
 }
 window.addEventListener('scroll',floating,{passive:true})
 if(s.packUid)s.pack=s.packUid=='custom'?customId:Math.max(0,P.findIndex(a=>a.uid==s.packUid))
+function openShortcut(){
+ if(location.hash==='#budget')go(1)
+ else if(location.hash==='#plans')go(2)
+}
 theme();render()
+if(typeof location.hash==='string'){window.addEventListener('hashchange',openShortcut);openShortcut()}
 if(location.protocol==='https:'||location.protocol==='http:'){
  checkRemote()
  setInterval(()=>{if(!document.hidden&&!dlg.open)checkRemote()},900000)
