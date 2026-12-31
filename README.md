@@ -1,4 +1,4 @@
-# 帧贵 RE:TAKE
+# <img src="./clapper.png" width="48" alt=""> 帧贵 RE:TAKE
 
 <sub>LibTV 成本计算器</sub>
 
@@ -8,7 +8,7 @@
 
 ## 在 LibTV 画布里直接看价格
 
-[**下载插件 v1.0.0（ZIP）**](https://github.com/hongjieshi82-crypto/zhengui-retake/raw/refs/heads/main/retake-extension.zip) · [网页图解](https://libtv-budget.hongjieshi82.chatgpt.site/#install) · [查看插件源码](./retake-extension)
+[**下载插件 v1.0.1（ZIP）**](https://github.com/hongjieshi82-crypto/zhengui-retake/raw/refs/heads/main/retake-extension.zip) · [网页图解](https://libtv-budget.hongjieshi82.chatgpt.site/#install) · [查看插件源码](./retake-extension)
 
 在电脑上使用 Ego Lite 时，选中一个生成节点，就能在生成按钮旁看到人民币估价。点右侧悬浮球可查看多次生成费用与预计剩余次数。
 
