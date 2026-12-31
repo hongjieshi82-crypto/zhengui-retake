@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
   "name": "帧贵 RE:TAKE · LibTV 实时成本助手",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "在 LibTV 画布的生成按钮旁显示本次人民币估算，查看重复生成成本和余额可用次数。只在本机保存设置。",
   "permissions": ["storage"],
   "icons": {"16":"16.png","32":"32.png","48":"48.png","128":"128.png"},
-  "action": {"default_title":"帧贵 · 打开助手或前往 LibTV"},
+  "action": {"default_icon":{"16":"16.png","32":"32.png","48":"48.png","128":"128.png"},"default_title":"帧贵 · 打开助手或前往 LibTV"},
   "background": {"service_worker":"worker.js"},
   "content_scripts": [{"matches":["https://www.libtv.com/*","https://libtv.com/*"],"js":["reader.js","panel.js"],"run_at":"document_idle"}]
 }
