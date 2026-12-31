@@ -1,4 +1,6 @@
-# LibTV 成本计算器
+# 帧贵 RE:TAKE
+
+<sub>LibTV 成本计算器</sub>
 
 [**在线使用**](https://libtv-budget.hongjieshi82.chatgpt.site/) · [LibTV 官网](https://www.libtv.com/)
 
