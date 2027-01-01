@@ -1,0 +1,1157 @@
+[
+  {
+    "type": "video",
+    "id": "MiniMax-Hailuo-2.3",
+    "name": "Hailuo 2.3",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "768P",
+      "1080P"
+    ],
+    "spec": "d974731387d06b08dfd00647074337ec5c703da90ce40f80b756afbbabc69d77"
+  },
+  {
+    "type": "video",
+    "id": "MiniMax-Hailuo-2.3-Fast",
+    "name": "Hailuo 2.3 Fast",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "768P",
+      "1080P"
+    ],
+    "spec": "7f75b46e709b1d3a00187a93b1529822d62de212ad29fa26167f36f4e9037ab2"
+  },
+  {
+    "type": "video",
+    "id": "MiniMax-Hailuo-H3",
+    "name": "Minimax H3",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "768P",
+      "2K"
+    ],
+    "spec": "71a3e0943a4ef738c58a2be0f295f57b2fdffa8129b16395ab930c73b338d206"
+  },
+  {
+    "type": "video",
+    "id": "MiniMax-Hailuo-H3-Max",
+    "name": "Minimax H3 Max",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480P",
+      "768P"
+    ],
+    "spec": "b183249c9857d57235f2e3cfd5fc1750e861e49a829ad7658ddd421ff9fa2d7a"
+  },
+  {
+    "type": "video",
+    "id": "MiniMax-Hailuo-o2",
+    "name": "Hailuo 02",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "512P",
+      "768P",
+      "1080P"
+    ],
+    "spec": "2760dff6f625edd5531bd76de0e62e074bf54ca4e5a02b316e901079e07b7bce"
+  },
+  {
+    "type": "audio",
+    "id": "ace-music",
+    "name": "ACE Music v1",
+    "vip": null,
+    "labels": [
+      "首发"
+    ],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "336559715665355f25ff455ad5995d95b253959c4202c8572a6496be59c84372"
+  },
+  {
+    "type": "audio",
+    "id": "ace-music-1.1-preview",
+    "name": "ACE Music v1.1 Preview",
+    "vip": null,
+    "labels": [
+      "首发"
+    ],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "30f56c51a27362b4bc8f3bc9fd420ed3db03ef725f8784bb8a28538ac178c80a"
+  },
+  {
+    "type": "image",
+    "id": "doubao-seedream-5-0-pro",
+    "name": "Seedream 5.0 Pro",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "74932d55b7a53b342b86fa7b8775cae1d0393b2a44cabdcf6cc6d6c9048bef29"
+  },
+  {
+    "type": "image",
+    "id": "doubao-seedream-5-5",
+    "name": "Seedream 5.5",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "42e94d9e32bca13a804577cb10a3ca950bc775f24d0720976512c181427ca3c7"
+  },
+  {
+    "type": "image",
+    "id": "flux-3-image",
+    "name": "Genesis F.3",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "915875302effd27d0a722006917ade585e078266a7ebb607594bd80a8b298660"
+  },
+  {
+    "type": "video",
+    "id": "happy-horse-1",
+    "name": "Happy Horse 1.0",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "720P",
+      "1080P"
+    ],
+    "spec": "a86ac908028fe1f919064735c9f0563d5f3ecb940954321dc9578f6537c991c9"
+  },
+  {
+    "type": "video",
+    "id": "happy-horse-1.1",
+    "name": "Happy Horse 1.1",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "720P",
+      "1080P"
+    ],
+    "spec": "13c8f74a9b8400ea0e9697de14855ac8367e500edec744f6713a5a5662bf25d3"
+  },
+  {
+    "type": "video",
+    "id": "happywan",
+    "name": "HappyWan",
+    "vip": true,
+    "labels": [
+      "首发特惠"
+    ],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "spec": "6bcef2fb90b5662485e43e20103dbe99e5f0013c52e88909b4f64a7c9aadedf9"
+  },
+  {
+    "type": "video",
+    "id": "happywan-prime",
+    "name": "HappyWan-Prime",
+    "vip": true,
+    "labels": [
+      "首发特惠"
+    ],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480P",
+      "720P",
+      "1080P",
+      "4K"
+    ],
+    "spec": "709b00dd074325907b622fdad010645c957cfd9780fbe3c1979a5a8511f64e91"
+  },
+  {
+    "type": "image",
+    "id": "jimeng-4.6",
+    "name": "Seedream 4.6",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "8a0b344674a8bc6757dec9027af523d5a8e7a74bf3517b16ef9c9260fffa952c"
+  },
+  {
+    "type": "image",
+    "id": "kling-image-4.0",
+    "name": "Kling Image 4.0",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "2k",
+      "4k",
+      "8k"
+    ],
+    "spec": "60ff45a4eede7db67fa997ef045a94385e200390b7f22bcfc4541ef41bb46b2a"
+  },
+  {
+    "type": "video",
+    "id": "kling-v2-5-turbo-pro",
+    "name": "Kling 2.5",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "1b74edf9e2b5c5a1e189b80077fc7f31f6b78f399be2c26cbd4c5dc4173ea855"
+  },
+  {
+    "type": "video",
+    "id": "kling-v2-6",
+    "name": "Kling 2.6",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "778bfaf530068aff10a7b118b850f9b24e436476136f4e1867d2532c0693da0d"
+  },
+  {
+    "type": "video",
+    "id": "kling-v3-motion-control",
+    "name": "Kling3.0 动作迁移",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "48874195a02c1c7a06788fd55dd3e2604129927b526406d28418c5a1f390fc13"
+  },
+  {
+    "type": "video",
+    "id": "kling-v3-omni",
+    "name": "Kling O3",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "1a377cf1e2c47e75bde302ca2720accc7e64c4ec916fca8688e992f8a92b71e6"
+  },
+  {
+    "type": "video",
+    "id": "kling-v3-turbo",
+    "name": "Kling 3.0 Turbo",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "std",
+      "pro"
+    ],
+    "spec": "7f5111178a1e310ad210160db00c8a79c31755acb8afc001b3619ad0779dfb64"
+  },
+  {
+    "type": "video",
+    "id": "kling-v4",
+    "name": "Kling 4.0",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "720p",
+      "1080p",
+      "4k"
+    ],
+    "spec": "8c38fa2d254f9e704fca14cd5acc59d55ebcb121fdc7268e10b53dbdc9f99b57"
+  },
+  {
+    "type": "video",
+    "id": "kling-v4-5",
+    "name": "Kling 4.5 Preview",
+    "vip": false,
+    "labels": [
+      "动漫SOTA"
+    ],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480p",
+      "1080p"
+    ],
+    "spec": "bc1de4fede8a13eebb8ed62cad474fa821c636026849e2eeb93686023f781577"
+  },
+  {
+    "type": "video",
+    "id": "kling-v4-flash",
+    "name": "Kling 4.0 Flash",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "720p"
+    ],
+    "spec": "64fa98f70ca3255f1850a298594414ac03a020d36ea26ff31f6964d95b08625c"
+  },
+  {
+    "type": "video",
+    "id": "kling-video-o1",
+    "name": "Kling O1",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "auto"
+    ],
+    "spec": "ba5792b4528698653c349de51497abac8f62663f65cc2aedcfe35b0b06224c8b"
+  },
+  {
+    "type": "video",
+    "id": "kling-video-o3",
+    "name": "Kling 3.0",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "6a1d840cffb6465d663fa12c0c9ca1d92aae455e06748233cef551764750711d"
+  },
+  {
+    "type": "image",
+    "id": "lib-image-2",
+    "name": "Lib Image",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "1K",
+      "2K",
+      "4K"
+    ],
+    "spec": "f01ac7bfa7abfb22ee646930a7273924b267e8e0113455c3b5c54d6d1451bc49"
+  },
+  {
+    "type": "image",
+    "id": "lib-image-2.5-f",
+    "name": "Lib Image 2.5 Fast",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "1K",
+      "2K",
+      "4K"
+    ],
+    "spec": "b2db99134e71c7177afcaa0f5c35ac9a7048b1732f898c80e35b070f03e4be63"
+  },
+  {
+    "type": "image",
+    "id": "lib-image-2.5-s",
+    "name": "Lib Image 2.5 Pro",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "1K",
+      "2K",
+      "4K"
+    ],
+    "spec": "45e50dc094d89426ac0f8558b2de48c36a56a9ed3139f7223d332a7f61a078be"
+  },
+  {
+    "type": "image",
+    "id": "lib-image-2.6-a",
+    "name": "Lib Image 2.6 Fast",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "1K",
+      "2K",
+      "4K"
+    ],
+    "spec": "cb181812d6bcac851e0c33fe1bd62945915da3e02a3243dc73402fd99bc0d6cf"
+  },
+  {
+    "type": "image",
+    "id": "lib-image-2.6-s",
+    "name": "Lib Image 2.6 Pro",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "1K",
+      "2K",
+      "4K"
+    ],
+    "spec": "4853e9dfabab92a155ecf22425dd306aa811273ddd99cd80adba31805e367cb8"
+  },
+  {
+    "type": "image",
+    "id": "lib-inspire-image2",
+    "name": "Lib Image M2",
+    "vip": null,
+    "labels": [
+      "上新"
+    ],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "1K",
+      "2K"
+    ],
+    "spec": "8e5feddb3aee5ae1efc284a35b23b185be8c6f4bffd879dfc097cef4f555f931"
+  },
+  {
+    "type": "video",
+    "id": "lib-inspire-video2",
+    "name": "Lib Video M2",
+    "vip": true,
+    "labels": [
+      "上新"
+    ],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "720p"
+    ],
+    "spec": "eb54835650e2c61427fd8e68434f68ac0d10e7a01854068cd3cbad86b3a535f2"
+  },
+  {
+    "type": "image",
+    "id": "lib-prism",
+    "name": "AutoPic",
+    "vip": null,
+    "labels": [
+      "1.0"
+    ],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "1K",
+      "2K",
+      "4K"
+    ],
+    "spec": "1729c25da020881b93be4bdabcc736e24775a1900ab81421de33acdc84ec48df"
+  },
+  {
+    "type": "video",
+    "id": "magi-2",
+    "name": "MAGI-2",
+    "vip": null,
+    "labels": [],
+    "rule": "按秒计价，此模型上传的参考视频时长计入总时长",
+    "restricted": false,
+    "sizes": [
+      "1080p"
+    ],
+    "spec": "34768307df5ca671bdc6ba571f04e8d12f1e8c0a793bb465e0b546c6c8847568"
+  },
+  {
+    "type": "video",
+    "id": "magi-2.5",
+    "name": "MAGI-2.5",
+    "vip": true,
+    "labels": [
+      "Beta"
+    ],
+    "rule": "按秒计价，此模型上传的参考视频时长计入总时长",
+    "restricted": false,
+    "sizes": [
+      "1080p"
+    ],
+    "spec": "f40afddf5f5cbe8cc6e6022eea206c926917443fdeaa5ca00000f6459995393a"
+  },
+  {
+    "type": "video",
+    "id": "midjourney-video",
+    "name": "Style Video",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480P",
+      "720P"
+    ],
+    "spec": "f0e2406b017a73d8badbb4428355f62c68012915d77b75a9566490a1167b9f97"
+  },
+  {
+    "type": "video",
+    "id": "minimax-h3-hs",
+    "name": "H3-Highspeed",
+    "vip": false,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "768P"
+    ],
+    "spec": "2a96151ac782974ad90496503c8e2b2c3309bfbc9965064dc2aa88d739832bcf"
+  },
+  {
+    "type": "image",
+    "id": "minimax-h3-image",
+    "name": "MiniMax H3 Image",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "9689e14083b61e31aa79c7f82e0665c0011ad622243425178ead9ee5ca63b829"
+  },
+  {
+    "type": "image",
+    "id": "minimax-h3-image-hs",
+    "name": "MiniMax H3 Image Highspeed",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "3d703064b1c3c88eff8d0e26e774fbba41c079a7f9d2540c5676fc6af3c495e2"
+  },
+  {
+    "type": "image",
+    "id": "mj-niji7",
+    "name": "Style Image Niji 7",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "853961a0b0ca8feae6a093ab6598c28a8c5699af01bc53d58f14d6aae16bcc50"
+  },
+  {
+    "type": "image",
+    "id": "mj-niji8",
+    "name": "Style Image Niji 8",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "f781330f59fbb0d23dc4e68308c026efb5ed0b9ba59aca77308fc0eec6cce3fe"
+  },
+  {
+    "type": "image",
+    "id": "mj-v7",
+    "name": "Style Image V7",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "ef5331f0e3ec26acdb24ae3514777d5b3d36a04da9da784a3b0c05c775d1ab2d"
+  },
+  {
+    "type": "image",
+    "id": "mj-v8.1",
+    "name": "Style Image V8.1",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "9eb248507293b240b6fab36f8de5330535e86335bf35ca8e2c8c644d65010912"
+  },
+  {
+    "type": "image",
+    "id": "mj-v8.2",
+    "name": "Style Image V8.2",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "203be2e635237a1183d1017086c08d4ecb033acf40889b8144a3a28051e57e43"
+  },
+  {
+    "type": "audio",
+    "id": "mureka-8",
+    "name": "Mureka V8",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "dbc5085c877bd6c2f4c99cfb9024fa91d8981b4de69594902cacc8f1f9ee23a0"
+  },
+  {
+    "type": "audio",
+    "id": "mureka-9.5",
+    "name": "Mureka V9.5",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "89cfeea9fe1822c8a545939179988c810163f2f22ca295bd70b96f3705b9fe0a"
+  },
+  {
+    "type": "image",
+    "id": "nebula-2-flash",
+    "name": "General image V2",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "212f40bf1784075ea4028eb6af748be9b94f0f8ed5ffee4f7044d8cc658eaab0"
+  },
+  {
+    "type": "image",
+    "id": "nebula-2.1",
+    "name": "General image V2.1",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "48cc05f73401e10e413e48102bead0806793cb06b444f0e794d41e40ee291cb4"
+  },
+  {
+    "type": "image",
+    "id": "nebula-3",
+    "name": "General Image 3",
+    "vip": false,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "1K",
+      "2K",
+      "4K",
+      "8K"
+    ],
+    "spec": "d6a84887ce5ded25dccc5b38858cd78f72a6776db6be2f24b892e4bee74d935d"
+  },
+  {
+    "type": "image",
+    "id": "nebula-ultra",
+    "name": "General image Pro",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "3328b3a2187a6d93953161c2c1fbb094049cfcd6023978a09dd149590ac4cfd5"
+  },
+  {
+    "type": "video",
+    "id": "omnihuman-1.5",
+    "name": "OmniHuman 1.5",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "auto"
+    ],
+    "spec": "cd0f433645a3957bc61e336382194f9fb9f78182a4e89d8a8a3415f86e82e4ea"
+  },
+  {
+    "type": "video",
+    "id": "pixverse-v5",
+    "name": "Pixverse V5",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "540P",
+      "720P",
+      "1080P"
+    ],
+    "spec": "f9144ad217a862a0e60e93da2fa476df93ad918809624d7fba2ffbf1b2f0c950"
+  },
+  {
+    "type": "video",
+    "id": "pixverse-v5.5",
+    "name": "Pixverse V5.5",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "540P",
+      "720P",
+      "1080P"
+    ],
+    "spec": "4258e0a2af01fc04d4fe3eabb8d081bca2ae971ba83a240341b77cf8ab362634"
+  },
+  {
+    "type": "video",
+    "id": "pixverse-v7",
+    "name": "PixVerse V7",
+    "vip": true,
+    "labels": [
+      "上新"
+    ],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480P",
+      "720P",
+      "1080P",
+      "2K"
+    ],
+    "spec": "d5532622640085c66eba1f14ec554b4941ed10bb6e5b59df32028c982edc1a4f"
+  },
+  {
+    "type": "image",
+    "id": "qwen",
+    "name": "Qwen Image",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "9e2444128a10e727ead2bc7e6597247dc17cd45d7edcd1294c92a849b8fe1438"
+  },
+  {
+    "type": "image",
+    "id": "qwen-edit",
+    "name": "Qwen Edit",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "7cdd040773e7cabc4cf9555c49c9d77ba1fe97f89142f499e4b0e7907efed5d5"
+  },
+  {
+    "type": "image",
+    "id": "qwen-image-3",
+    "name": "Qwen image 3.0",
+    "vip": false,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "1K",
+      "2K"
+    ],
+    "spec": "3262a76fd5af003087b4bb4bb768b00b9f2933f8eb7bbfad49bc0ccd13e22940"
+  },
+  {
+    "type": "image",
+    "id": "qwen-image-3.5",
+    "name": "Qwen-Image 3.5",
+    "vip": false,
+    "labels": [
+      "上新"
+    ],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "1K",
+      "2K"
+    ],
+    "spec": "551a2a992bcd4586158afdd571ee1ae53c411c32fce6a2fb8de4ed833d14176b"
+  },
+  {
+    "type": "audio",
+    "id": "seed-audio-1.0",
+    "name": "Seed Audio 1.0",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "90360d776a371a00f60de9b5c33436f67b5275f69fe70a537b15ce1c5ed11f06"
+  },
+  {
+    "type": "audio",
+    "id": "seed-audio-1.5",
+    "name": "Seed Audio 1.5",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "3d54aba27a58bfb4f1e71dc6c0654464c0111dfd7085e52f7832c13ac298e80c"
+  },
+  {
+    "type": "image",
+    "id": "seedream-4",
+    "name": "Seedream 4.0",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "b43721a9242e636b645041cac8c419124d7a0a0dde600ca4e55520349fdef8c4"
+  },
+  {
+    "type": "audio",
+    "id": "speech-2.8-hd",
+    "name": "Minimax-speech-2.8-hd",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "d4544df2f2020ce917ff1c6bc158dfa920850b6598873ad706f4d0b68e0bfd9c"
+  },
+  {
+    "type": "audio",
+    "id": "speech-2.8-turbo",
+    "name": "Minimax-speech-2.8-turbo",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "640601361aeca39efc15cf18a49afb64a65b267cbb052041d5c27fa14e9e94f4"
+  },
+  {
+    "type": "video",
+    "id": "star-video2",
+    "name": "Seedance 2.0 VIP",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480p",
+      "720p",
+      "1080p",
+      "4k"
+    ],
+    "spec": "c638a0696f25bf260830f713bbd25c422d638d4ceb5c8b3a5286bb41eb4e92be"
+  },
+  {
+    "type": "video",
+    "id": "star-video2-fast",
+    "name": "Seedance 2.0 Fast VIP",
+    "vip": false,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480p",
+      "720p"
+    ],
+    "spec": "6d8fc44f92c44eb15b156685ca135d6db802dbef8a40af69263deff88041116f"
+  },
+  {
+    "type": "video",
+    "id": "star-video2-mini",
+    "name": "Seedance 2.0 Mini",
+    "vip": false,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480p",
+      "720p"
+    ],
+    "spec": "f143df47736bcf97b40ec46142e3ea3d9583d9693583a7416f3705f3a6696b55"
+  },
+  {
+    "type": "video",
+    "id": "star-video2.5",
+    "name": "Seedance 2.5",
+    "vip": true,
+    "labels": [],
+    "rule": "按秒计价，此模型上传的参考视频时长计入总时长",
+    "restricted": false,
+    "sizes": [
+      "480p",
+      "720p",
+      "1080p",
+      "4k"
+    ],
+    "spec": "1968ee949b2e55661f1cb4ae86fa553a452357073f47b15a359e28295e1e595b"
+  },
+  {
+    "type": "video",
+    "id": "star-video2.5-draft",
+    "name": "Seedance 2.5（样片模式）",
+    "vip": true,
+    "labels": [],
+    "rule": "按秒计价，此模型上传的参考视频时长计入总时长",
+    "restricted": false,
+    "sizes": [
+      "480p"
+    ],
+    "spec": "cb82c6d2629af69d3dfa478980fb80f177aca509ddd36dfb32aa860c29788812"
+  },
+  {
+    "type": "video",
+    "id": "star-video2.5-flash",
+    "name": "Seedance 2.5 Flash",
+    "vip": false,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480p",
+      "720p"
+    ],
+    "spec": "68cce4c77501fc69a65efc95ef0d11232d9ad4d5eec8e332321f77baab8a7532"
+  },
+  {
+    "type": "video",
+    "id": "star-video2.6",
+    "name": "Seedance 2.6",
+    "vip": true,
+    "labels": [
+      "上新"
+    ],
+    "rule": "按秒计价，此模型上传的参考视频时长计入总时长",
+    "restricted": false,
+    "sizes": [
+      "720p",
+      "1080p",
+      "4k"
+    ],
+    "spec": "d0e3f01bd45af5d7d8791c53ba7f2f68e5bba6872e6fe92f387fb957e3f25124"
+  },
+  {
+    "type": "video",
+    "id": "star-video2.6-flash",
+    "name": "Seedance 2.6 Flash",
+    "vip": true,
+    "labels": [
+      "480P上新"
+    ],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "spec": "2cc6ded9e8de7b13b248e40da0b6f6da81d8e0341c9e05774fe49d1b036225a8"
+  },
+  {
+    "type": "video",
+    "id": "vidu-q4",
+    "name": "Vidu Q4 Preview",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "540p",
+      "720p",
+      "1080p",
+      "2k",
+      "4k"
+    ],
+    "spec": "83d98d0a72abf8c7142d7e575dd7664827c4407091657d6166e78e648d46f198"
+  },
+  {
+    "type": "video",
+    "id": "viduq2",
+    "name": "Vidu Q2",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "540p",
+      "720p",
+      "1080p"
+    ],
+    "spec": "d86f093e3f5efa96058523b0bd3ed7b7f95052d6a2d26eba86baab30d09c592e"
+  },
+  {
+    "type": "video",
+    "id": "viduq2-pro",
+    "name": "Vidu Q2 Pro",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "720p",
+      "1080p"
+    ],
+    "spec": "a146f8b37d5c6f4deddbfe0aaecbebdc4cd15b6f296fdce260af10f3fea2d3f4"
+  },
+  {
+    "type": "video",
+    "id": "viduq2-turbo",
+    "name": "Vidu Q2 Turbo",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "720p",
+      "1080p"
+    ],
+    "spec": "9a628d99bd0f4e615a1cc2662bbd3c705aa8a207b0bc9dc1a9d65378dcddb1b7"
+  },
+  {
+    "type": "video",
+    "id": "viduq3-pro",
+    "name": "Vidu Q3 Pro",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "540p",
+      "720p",
+      "1080p"
+    ],
+    "spec": "e2ead7f99fc9308cf60c077cd479ebab727edd6d3692c3c2c205832a253bdf59"
+  },
+  {
+    "type": "audio",
+    "id": "vocal-music",
+    "name": "ElevenMusic V3",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "4bc6721817f2e2ef6a093333a08821ee2f77862fb505e80f9cd2869c071958c3"
+  },
+  {
+    "type": "audio",
+    "id": "vocal-v3",
+    "name": "Eleven V3",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "2b1e85a77990daf8e57d0f1bf023405771675f1ec214ea3459de0a8c9fc759d5"
+  },
+  {
+    "type": "video",
+    "id": "wanx2.7-video",
+    "name": "Wan 2.7",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "720P",
+      "1080P"
+    ],
+    "spec": "325314573f4b378ef02c3cf8053c68a7ae4be80728958a582807b9637321c001"
+  },
+  {
+    "type": "video",
+    "id": "wanx3.0",
+    "name": "Wan 3.0",
+    "vip": false,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "spec": "57ccbd9e4c963ea2fcbafa02c57f634ccc25717648bfb5c46fe4bac43e06ebce"
+  },
+  {
+    "type": "video",
+    "id": "wanx3.0-prime",
+    "name": "Wan 3.0 Prime",
+    "vip": true,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "spec": "2044c32a1087ccdbdb6e9dcb896a55d1ee883ee7fb5e82ce2f2d4a05f9e2f3fc"
+  },
+  {
+    "type": "video",
+    "id": "wanxiang-plus",
+    "name": "Wan 2.2",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480P",
+      "720P"
+    ],
+    "spec": "2d881ce400f5b923c89a134e214fe14cc0379df4ab3253f0f2f8a0878d0014dd"
+  },
+  {
+    "type": "video",
+    "id": "wanxiang-preview",
+    "name": "Wan 2.5",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "spec": "d134a06272b4e7ed8b60a73a7f93fe690021868c362d868b59798c5ef8353848"
+  },
+  {
+    "type": "video",
+    "id": "wanxiang-v2-6",
+    "name": "Wan 2.6",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [
+      "720P",
+      "1080P"
+    ],
+    "spec": "8bca43ebfd992d1d638ff45c08f894409a39ede3a179309ddb21d749d8321b42"
+  },
+  {
+    "type": "image",
+    "id": "z-image",
+    "name": "Z-image Turbo",
+    "vip": null,
+    "labels": [],
+    "rule": "",
+    "restricted": false,
+    "sizes": [],
+    "spec": "077d6d2a604efd6a8b6e0f22c15263cf563f007c5b05311808ee64069abd57e3"
+  }
+]

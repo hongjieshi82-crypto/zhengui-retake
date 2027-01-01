@@ -30,3 +30,36 @@ jobs:
           echo "$RUNNER_TEMP/libtv-linux-x64" >> "$GITHUB_PATH"
       - name: 匿名查询模型和规格
         run: node monitor/scan.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: catalog
+          path: snapshot.json
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: catalog
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: catalog
+      - name: 校验并比对
+        run: |
+          node --test monitor/test.mjs
+          node monitor/check.mjs
+      - name: 只推送目录、核实清单和已确认的报价
+        run: |
+          git add -- monitor/catalog.json monitor/health.json prices.js
+          if test -f monitor/review.json; then git add -- monitor/review.json; fi
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m '帧贵 · 同步官方目录与已核实记录'
+            git push origin HEAD:main
+          fi
+      - name: 验证网站与插件使用的公开报价源
+        run: node monitor/verify.mjs
