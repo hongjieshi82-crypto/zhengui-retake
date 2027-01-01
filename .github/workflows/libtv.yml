@@ -1,0 +1,32 @@
+name: 帧贵 LibTV 云端巡检
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['monitor/**', '.github/workflows/libtv.yml', 'prices.js']
+  schedule:
+    - cron: '0 19 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: libtv-main
+  cancel-in-progress: false
+jobs:
+  catalog:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: 校验官方 CLI 安装包
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fSsL --max-time 120 --retry 2 https://liblibai-web-static.liblib.cloud/cli/1.2.2/libtv-linux-x64.zip -o cli.zip
+          echo 'ca7160261c1c1992e8d120f3f9d393b094a5161ddc2d9f0d91339d92b4c90881  cli.zip' | sha256sum -c -
+          unzip -q cli.zip
+          chmod +x libtv-linux-x64/libtv
+          echo "$RUNNER_TEMP/libtv-linux-x64" >> "$GITHUB_PATH"
+      - name: 匿名查询模型和规格
+        run: node monitor/scan.mjs
